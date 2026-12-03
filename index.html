@@ -304,7 +304,7 @@ var LESSONS=[
 {
  id:'l2',emoji:'🍽️',title:'Au restaurant : commander',sub:'« I would like… », l’addition, les prix',
  course:{title:'I would like = je voudrais',lines:['I would like a coffee. → Je voudrais un café.','How much is it? → Combien ça coûte ?','Please = s’il vous plaît','Thank you = merci'],
-  phrases:[['A table for two, please.','Une table pour deux, s’il vous plaît.'],['I would like a coffee, please.','Je voudrais un café, s’il vous plaît.'],['The menu, please.','La carte, s’il vous plaît.'],['Water, please.','De l’eau, s’il vous plaît.'],['How much is it?','Combien ça coûte ?'],['The bill, please.','L’addition, s’il vous plaît.']]},
+  phrases:[['A table for two, please.','Une table pour deux, s’il vous plaît.'],['I would like a coffee, please.','Je voudrais un café, s’il vous plaît.'],['The menu, please.','La carte, s’il vous plaît.'],['Water, please.','De l’eau, s’il vous plaît.'],['How much is it?','Combien ça coûte ?'],['The bill, please.','L’addition, s’il vous plaît.'],['Can I have the bill, please?','Puis-je avoir l’addition, s’il vous plaît ?'],['Can I pay by card?','Puis-je payer par carte ?']]},
  ex:[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Une table pour deux, s’il vous plaît.','Un café pour vous, s’il vous plaît.','L’addition, s’il vous plaît.'],a:0,say:'A table for two, please.',e:'Table for two = une table pour deux.'},
   {t:'mcq',q:'I ___ like a coffee, please.',o:['would','am','are'],a:0,fixed:1,say:'I would like a coffee, please.',e:'« I would like… » = Je voudrais…'},
@@ -315,11 +315,19 @@ var LESSONS=[
   {t:'mcq',q:'Que veut dire « Thank you » ?',o:['Merci','S’il vous plaît','Bonjour'],a:0,say:'Thank you.',e:'Thank you = merci.'}
  ],
  chat:{title:'Au restaurant 🍽️',role:'un serveur sympathique dans un restaurant à Londres',topics:'la table, la boisson, le plat, l’addition',bye:'« Enjoy your meal! »',
+  intro:'Tu entres dans un restaurant à Londres pour dîner. Le serveur vient te voir. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Good evening! A table for one?',fr:'Bonsoir ! Une table pour une personne ?',c:[{t:'Yes, please.',ok:1},{t:'A table for two, please.',ok:1},{t:'Yes, I am table.',ok:0}]},
-   {en:'What would you like to drink?',fr:'Que voulez-vous boire ?',c:[{t:'I would like a water, please.',ok:1},{t:'Water, please.',ok:1},{t:'I am water.',ok:0}]},
-   {en:'And to eat?',fr:'Et pour manger ?',c:[{t:'I would like a soup, please.',ok:1},{t:'The soup, please.',ok:1},{t:'Me soup please.',ok:0}]},
-   {en:'Perfect. Enjoy your meal!',fr:'Parfait. Bon appétit !',c:[]}
+   {en:'Good evening! A table for one?',fr:'Bonsoir ! Une table pour une personne ?',g:'Tu es seul : dis oui, poliment.',
+    c:[{t:'Yes, please.',f:'Oui, s’il vous plaît.',ok:1},{t:'Yes, a table for one, please.',f:'Oui, une table pour une personne, s’il vous plaît.',ok:1},{t:'Yes, I am table.',f:'Oui, je suis table.',ok:0}]},
+   {en:'Here is the menu. What would you like to drink?',fr:'Voici la carte. Que voulez-vous boire ?',g:'Commande de l’eau.',
+    c:[{t:'Water, please.',f:'De l’eau, s’il vous plaît.',ok:1},{t:'I would like some water, please.',f:'Je voudrais de l’eau, s’il vous plaît.',ok:1},{t:'I am water.',f:'Je suis de l’eau.',ok:0}]},
+   {en:'And to eat?',fr:'Et pour manger ?',g:'Commande la soupe.',
+    c:[{t:'The soup, please.',f:'La soupe, s’il vous plaît.',ok:1},{t:'I would like the soup, please.',f:'Je voudrais la soupe, s’il vous plaît.',ok:1},{t:'Me soup please.',f:'Moi soupe s’il vous plaît.',ok:0}]},
+   {en:'Here is your soup. Enjoy your meal!',fr:'Voici votre soupe. Bon appétit !',g:'Tu as fini de manger : demande l’addition.',
+    c:[{t:'The bill, please.',f:'L’addition, s’il vous plaît.',ok:1},{t:'Can I have the bill, please?',f:'Puis-je avoir l’addition, s’il vous plaît ?',ok:1},{t:'I am the bill.',f:'Je suis l’addition.',ok:0}]},
+   {en:'Of course. That is twelve pounds.',fr:'Bien sûr. Ça fait douze livres.',g:'Demande si tu peux payer par carte.',
+    c:[{t:'Can I pay by card?',f:'Puis-je payer par carte ?',ok:1},{t:'By card, please.',f:'Par carte, s’il vous plaît.',ok:1},{t:'Card I pay?',f:'Carte je paie ?',ok:0}]},
+   {en:'Yes, of course. Thank you, goodbye!',fr:'Oui, bien sûr. Merci, au revoir !',c:[]}
   ]}
 },
 {
@@ -337,11 +345,19 @@ var LESSONS=[
   {t:'mcq',q:'Que veut dire « Straight on » ?',o:['Tout droit','À droite','En arrière'],a:0,say:'Straight on.',e:'Straight on = tout droit.'}
  ],
  chat:{title:'À l’hôtel 🏨',role:'un réceptionniste d’hôtel poli à Londres',topics:'le nom, la réservation, le nombre de nuits',bye:'« Enjoy your stay! »',
+  intro:'Tu arrives à ton hôtel à Londres. Le réceptionniste t’accueille, puis tu lui demandes ton chemin. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Good evening. Your name, please?',fr:'Bonsoir. Votre nom, s’il vous plaît ?',c:[{t:'My name is Paul.',ok:1},{t:'I am Paul.',ok:1},{t:'I am name Paul.',ok:0}]},
-   {en:'Thank you. How many nights?',fr:'Merci. Combien de nuits ?',c:[{t:'Two nights, please.',ok:1},{t:'Three nights, please.',ok:1},{t:'I am two night.',ok:0}]},
-   {en:'Here is your key. Anything else?',fr:'Voici votre clé. Autre chose ?',c:[{t:'Where is the station?',ok:1},{t:'Where are station?',ok:0},{t:'I am station.',ok:0}]},
-   {en:'It is near. Turn left, then straight on.',fr:'C’est près. Tournez à gauche, puis tout droit.',c:[]}
+   {en:'Good evening! Can I help you?',fr:'Bonsoir ! Puis-je vous aider ?',g:'Dis-lui que tu as une réservation.',
+    c:[{t:'I have a reservation.',f:'J’ai une réservation.',ok:1},{t:'Good evening. I have a reservation.',f:'Bonsoir. J’ai une réservation.',ok:1},{t:'I am a reservation.',f:'Je suis une réservation.',ok:0}]},
+   {en:'What is your name, please?',fr:'Quel est votre nom, s’il vous plaît ?',g:'Donne ton nom (Paul).',
+    c:[{t:'My name is Paul.',f:'Je m’appelle Paul.',ok:1},{t:'I am Paul.',f:'Je suis Paul.',ok:1},{t:'I am name Paul.',f:'Je suis nom Paul.',ok:0}]},
+   {en:'Thank you, Paul. Two nights, yes?',fr:'Merci, Paul. Deux nuits, c’est bien ça ?',g:'Dis oui : tu restes deux nuits.',
+    c:[{t:'Yes, two nights.',f:'Oui, deux nuits.',ok:1},{t:'Yes, please.',f:'Oui, s’il vous plaît.',ok:1},{t:'Yes, I am two night.',f:'Oui, je suis deux nuit.',ok:0}]},
+   {en:'Here is your key. Anything else?',fr:'Voici votre clé. Autre chose ?',g:'Demande-lui où est la gare.',
+    c:[{t:'Where is the station?',f:'Où est la gare ?',ok:1},{t:'Where is the station, please?',f:'Où est la gare, s’il vous plaît ?',ok:1},{t:'Where are station?',f:'Où sont gare ?',ok:0}]},
+   {en:'It is near. Turn left, then straight on.',fr:'C’est près. Tournez à gauche, puis tout droit.',g:'Remercie-le.',
+    c:[{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'Left, then straight on. Thank you!',f:'À gauche, puis tout droit. Merci !',ok:1},{t:'I am thank you.',f:'Je suis merci.',ok:0}]},
+   {en:'You are welcome. Enjoy your stay!',fr:'De rien. Bon séjour !',c:[]}
   ]}
 }
 ,
@@ -377,7 +393,7 @@ var LESSONS=[
 {
  id:'l5',emoji:'💷',title:'Les nombres et les prix',sub:'Compter jusqu’à 10, payer en livres',
  course:{title:'Les nombres',lines:['1 one · 2 two · 3 three · 4 four · 5 five','6 six · 7 seven · 8 eight · 9 nine · 10 ten','20 twenty','£ = pound (la livre)'],
-  phrases:[['One, two, three.','Un, deux, trois.'],['Five pounds.','Cinq livres.'],['Ten pounds, please.','Dix livres, s’il vous plaît.'],['How much is this?','Combien ça coûte ?'],['It is twenty pounds.','Ça coûte vingt livres.'],['Can I pay by card?','Puis-je payer par carte ?']]},
+  phrases:[['One, two, three.','Un, deux, trois.'],['Five pounds.','Cinq livres.'],['Ten pounds, please.','Dix livres, s’il vous plaît.'],['How much is this?','Combien ça coûte ?'],['It is twenty pounds.','Ça coûte vingt livres.'],['Can I pay by card?','Puis-je payer par carte ?'],['Cash only.','Seulement en espèces.'],['Here you are.','Voici (en tendant quelque chose).']]},
  ex:[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Cinq livres.','Six livres.','Quinze livres.'],a:0,say:'Five pounds.',e:'Five = cinq.'},
   {t:'mcq',q:'Que veut dire « seven » ?',o:['Sept','Six','Dix'],a:0,say:'Seven.',e:'Seven = sept.'},
@@ -388,11 +404,19 @@ var LESSONS=[
   {t:'mcq',q:'Comment dit-on « neuf » ?',o:['Nine','Five','Ten'],a:0,say:'Nine.',e:'Nine = neuf.'}
  ],
  chat:{title:'Au marché 💷',role:'un vendeur sympathique sur un marché à Londres',topics:'le prix, la quantité, le paiement',bye:'« Thank you, goodbye! »',
+  intro:'Tu es sur un marché à Londres et tu veux acheter des pommes. Le vendeur te parle. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'How much is this?',ok:1},{t:'Hello! How much is this?',ok:1},{t:'I am much.',ok:0}]},
-   {en:'It is five pounds. How many?',fr:'Ça coûte cinq livres. Combien en voulez-vous ?',c:[{t:'Two, please.',ok:1},{t:'One, please.',ok:1,n:['One? That is five pounds.','Un ? Ça fait cinq livres.']},{t:'I am five.',ok:0}]},
-   {en:'Two? That is ten pounds.',fr:'Deux ? Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'OK, here you are.',ok:1,n:['Thank you! Goodbye!','Merci ! Au revoir !']},{t:'Card can I pay?',ok:0}]},
-   {en:'Yes, of course. Thank you!',fr:'Oui, bien sûr. Merci !',c:[]}
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',g:'Montre les pommes et demande le prix.',
+    c:[{t:'How much is this?',f:'Combien ça coûte ?',ok:1},{t:'Hello! How much is this?',f:'Bonjour ! Combien ça coûte ?',ok:1},{t:'I am much.',f:'Je suis beaucoup.',ok:0}]},
+   {en:'The apples? Two pounds each. How many?',fr:'Les pommes ? Deux livres pièce. Combien en voulez-vous ?',g:'Prends-en trois.',
+    c:[{t:'Three, please.',f:'Trois, s’il vous plaît.',ok:1},{t:'I would like three, please.',f:'Je voudrais trois, s’il vous plaît.',ok:1},{t:'I am three.',f:'Je suis trois.',ok:0}]},
+   {en:'Three? That is six pounds.',fr:'Trois ? Ça fait six livres.',g:'Demande si tu peux payer par carte.',
+    c:[{t:'Can I pay by card?',f:'Puis-je payer par carte ?',ok:1},{t:'Can I pay by card, please?',f:'Puis-je payer par carte, s’il vous plaît ?',ok:1},{t:'Card can I pay?',f:'Carte puis-je payer ?',ok:0}]},
+   {en:'Sorry, cash only.',fr:'Désolé, seulement en espèces.',g:'Pas de souci : donne-lui dix livres.',
+    c:[{t:'OK. Ten pounds, here you are.',f:'D’accord. Dix livres, les voici.',ok:1},{t:'Here is ten pounds.',f:'Voici dix livres.',ok:1},{t:'I am ten pounds.',f:'Je suis dix livres.',ok:0}]},
+   {en:'Thank you. And four pounds for you.',fr:'Merci. Et quatre livres pour vous (ta monnaie).',g:'Remercie-le et dis au revoir.',
+    c:[{t:'Thank you! Goodbye!',f:'Merci ! Au revoir !',ok:1},{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'I am thank you.',f:'Je suis merci.',ok:0}]},
+   {en:'Goodbye! Have a nice day!',fr:'Au revoir ! Bonne journée !',c:[]}
   ]}
 },
 {
@@ -409,17 +433,25 @@ var LESSONS=[
   {t:'mcq',q:'It ___ too expensive.',o:['is','are','am'],a:0,fixed:1,say:'It is too expensive.',e:'« It » va avec « is ».'}
  ],
  chat:{title:'Dans un magasin 🛍️',role:'un vendeur poli dans un magasin de souvenirs à Londres',topics:'ce que le client cherche, s’il veut l’acheter, le paiement',bye:'« Have a nice day! »',
+  intro:'Tu entres dans un magasin de souvenirs à Londres. Tu veux un sac, mais pas trop cher. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'Yes, do you have a bag?',ok:1},{t:'I am just looking.',ok:1,n:['OK! Look, this bag is ten pounds.','D’accord ! Regardez, ce sac coûte dix livres.']},{t:'I am a bag.',ok:0}]},
-   {en:'Yes! This bag is ten pounds.',fr:'Oui ! Ce sac coûte dix livres.',c:[{t:'I would like this one.',ok:1},{t:'It is too expensive.',ok:1,n:['OK. This small bag is five pounds. How would you like to pay?','D’accord. Ce petit sac coûte cinq livres. Comment voulez-vous payer ?']},{t:'I am ten.',ok:0}]},
-   {en:'Great! How would you like to pay?',fr:'Super ! Comment voulez-vous payer ?',c:[{t:'Can I pay by card?',ok:1},{t:'By card, please.',ok:1,n:['Perfect. Thank you, have a nice day!','Parfait. Merci, bonne journée !']},{t:'I am card.',ok:0}]},
-   {en:'Yes, of course. Thank you, have a nice day!',fr:'Oui, bien sûr. Merci, bonne journée !',c:[]}
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',g:'Demande-lui s’il a un sac.',
+    c:[{t:'Yes, do you have a bag?',f:'Oui, avez-vous un sac ?',ok:1},{t:'Do you have a bag, please?',f:'Avez-vous un sac, s’il vous plaît ?',ok:1},{t:'I am a bag.',f:'Je suis un sac.',ok:0}]},
+   {en:'Yes! This bag is twenty pounds.',fr:'Oui ! Ce sac coûte vingt livres.',g:'C’est trop cher : dis-le-lui.',
+    c:[{t:'It is too expensive.',f:'C’est trop cher.',ok:1},{t:'Sorry, it is too expensive.',f:'Désolé, c’est trop cher.',ok:1},{t:'I am expensive.',f:'Je suis cher.',ok:0}]},
+   {en:'OK. This small bag is ten pounds.',fr:'D’accord. Ce petit sac coûte dix livres.',g:'Il te plaît : dis que tu veux celui-ci.',
+    c:[{t:'I would like this one.',f:'Je voudrais celui-ci.',ok:1},{t:'OK, I would like this one, please.',f:'D’accord, je voudrais celui-ci, s’il vous plaît.',ok:1},{t:'I am this one.',f:'Je suis celui-ci.',ok:0}]},
+   {en:'Great! How would you like to pay?',fr:'Super ! Comment voulez-vous payer ?',g:'Demande si tu peux payer par carte.',
+    c:[{t:'Can I pay by card?',f:'Puis-je payer par carte ?',ok:1},{t:'By card, please.',f:'Par carte, s’il vous plaît.',ok:1},{t:'I am card.',f:'Je suis carte.',ok:0}]},
+   {en:'Yes, of course. Here is your bag.',fr:'Oui, bien sûr. Voici votre sac.',g:'Remercie-le et dis au revoir.',
+    c:[{t:'Thank you, goodbye.',f:'Merci, au revoir.',ok:1},{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'I am thank you.',f:'Je suis merci.',ok:0}]},
+   {en:'Have a nice day!',fr:'Bonne journée !',c:[]}
   ]}
 },
 {
  id:'l7',emoji:'🚆',title:'Gare, bus et taxi',sub:'Billets, quais, horaires',
  course:{title:'Se déplacer',lines:['A ticket to London, please. → Un billet pour Londres.','single = aller simple · return = aller-retour','Which platform? → Quel quai ?','What time is the train? → À quelle heure est le train ?'],
-  phrases:[['A ticket to London, please.','Un billet pour Londres, s’il vous plaît.'],['Which platform?','Quel quai ?'],['What time is the train?','À quelle heure est le train ?'],['Where is the bus stop?','Où est l’arrêt de bus ?'],['A taxi, please.','Un taxi, s’il vous plaît.'],['Single or return?','Aller simple ou aller-retour ?']]},
+  phrases:[['A ticket to London, please.','Un billet pour Londres, s’il vous plaît.'],['Which platform?','Quel quai ?'],['What time is the train?','À quelle heure est le train ?'],['Where is the bus stop?','Où est l’arrêt de bus ?'],['A taxi, please.','Un taxi, s’il vous plaît.'],['Single or return?','Aller simple ou aller-retour ?'],['Return, please.','Aller-retour, s’il vous plaît.']]},
  ex:[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Quel quai ?','Quelle heure ?','Quel train ?'],a:0,say:'Which platform?',e:'Platform = le quai.'},
   {t:'mcq',q:'A ticket ___ London, please.',o:['to','at','am'],a:0,fixed:1,say:'A ticket to London, please.',e:'« to » = vers, pour.'},
@@ -430,10 +462,18 @@ var LESSONS=[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Un billet pour Londres, s’il vous plaît.','Une table pour deux, s’il vous plaît.','Un taxi pour Londres, s’il vous plaît.'],a:0,say:'A ticket to London, please.',e:'Ticket = billet.'}
  ],
  chat:{title:'À la gare 🚆',role:'un employé du guichet à la gare de Londres',topics:'la destination, aller simple ou aller-retour, le prix, le quai',bye:'« Have a good trip! »',
+  intro:'Tu es à la gare d’Oxford, au guichet. Tu veux aller à Londres et revenir le soir. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! Where to?',fr:'Bonjour ! Pour où ?',c:[{t:'A ticket to London, please.',ok:1},{t:'London, please.',ok:1},{t:'I am London.',ok:0}]},
-   {en:'Single or return?',fr:'Aller simple ou aller-retour ?',c:[{t:'Single, please.',ok:1},{t:'Return, please.',ok:1},{t:'I am single train.',ok:0}]},
-   {en:'That is twenty pounds.',fr:'Ça fait vingt livres.',c:[{t:'Can I pay by card?',ok:1,n:['Yes, of course. Platform five. Have a good trip!','Oui, bien sûr. Quai cinq. Bon voyage !']},{t:'Which platform?',ok:1},{t:'Platform am I?',ok:0}]},
+   {en:'Hello! Where to?',fr:'Bonjour ! Pour où ?',g:'Demande un billet pour Londres.',
+    c:[{t:'A ticket to London, please.',f:'Un billet pour Londres, s’il vous plaît.',ok:1},{t:'London, please.',f:'Londres, s’il vous plaît.',ok:1},{t:'I am London.',f:'Je suis Londres.',ok:0}]},
+   {en:'Single or return?',fr:'Aller simple ou aller-retour ?',g:'Tu reviens ce soir : demande un aller-retour.',
+    c:[{t:'Return, please.',f:'Aller-retour, s’il vous plaît.',ok:1},{t:'A return, please.',f:'Un aller-retour, s’il vous plaît.',ok:1},{t:'I am return.',f:'Je suis aller-retour.',ok:0}]},
+   {en:'That is twenty pounds.',fr:'Ça fait vingt livres.',g:'Demande si tu peux payer par carte.',
+    c:[{t:'Can I pay by card?',f:'Puis-je payer par carte ?',ok:1},{t:'By card, please.',f:'Par carte, s’il vous plaît.',ok:1},{t:'Card am I?',f:'Carte suis-je ?',ok:0}]},
+   {en:'Yes, of course. Here is your ticket.',fr:'Oui, bien sûr. Voici votre billet.',g:'Demande à quelle heure est le train.',
+    c:[{t:'What time is the train?',f:'À quelle heure est le train ?',ok:1},{t:'Thank you. What time is the train?',f:'Merci. À quelle heure est le train ?',ok:1},{t:'What hour is train?',f:'Quelle heure est train ?',ok:0}]},
+   {en:'At ten o’clock.',fr:'À dix heures.',g:'Demande de quel quai il part.',
+    c:[{t:'Which platform?',f:'Quel quai ?',ok:1},{t:'Which platform, please?',f:'Quel quai, s’il vous plaît ?',ok:1},{t:'Platform am I?',f:'Quai suis-je ?',ok:0}]},
    {en:'Platform five. Have a good trip!',fr:'Quai cinq. Bon voyage !',c:[]}
   ]}
 },
@@ -451,11 +491,19 @@ var LESSONS=[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['À demain.','À bientôt.','Au revoir.'],a:0,say:'See you tomorrow.',e:'See you tomorrow = à demain.'}
  ],
  chat:{title:'À la réception 🕒',role:'une réceptionniste d’hôtel polie à Londres',topics:'l’heure du petit déjeuner, le jour du départ',bye:'« Have a nice day! »',
+  intro:'C’est le matin, tu es à la réception de ton hôtel. Tu veux savoir l’heure du petit déjeuner. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Good morning! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'What time is breakfast?',ok:1},{t:'Good morning. What time is it?',ok:1,n:['It is seven o’clock. Breakfast is at eight.','Il est sept heures. Le petit déjeuner est à huit heures.']},{t:'I am breakfast.',ok:0}]},
-   {en:'Breakfast is at eight o’clock.',fr:'Le petit déjeuner est à huit heures.',c:[{t:'Thank you. See you tomorrow.',ok:1},{t:'Thank you!',ok:1},{t:'Eight I am.',ok:0}]},
-   {en:'What day do you leave?',fr:'Quel jour partez-vous ?',c:[{t:'Tomorrow.',ok:1},{t:'On Monday.',ok:1},{t:'I am tomorrow.',ok:0}]},
-   {en:'OK! Have a nice day.',fr:'D’accord ! Bonne journée.',c:[]}
+   {en:'Good morning! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',g:'Demande à quelle heure est le petit déjeuner.',
+    c:[{t:'What time is breakfast?',f:'À quelle heure est le petit déjeuner ?',ok:1},{t:'Good morning. What time is breakfast?',f:'Bonjour. À quelle heure est le petit déjeuner ?',ok:1},{t:'I am breakfast.',f:'Je suis petit déjeuner.',ok:0}]},
+   {en:'Breakfast is at eight o’clock.',fr:'Le petit déjeuner est à huit heures.',g:'Tu n’as pas de montre : demande-lui l’heure.',
+    c:[{t:'What time is it?',f:'Quelle heure est-il ?',ok:1},{t:'Thank you. What time is it?',f:'Merci. Quelle heure est-il ?',ok:1},{t:'What hour it is?',f:'Quelle heure il est ?',ok:0}]},
+   {en:'It is seven o’clock.',fr:'Il est sept heures.',g:'Tu as le temps : remercie-la.',
+    c:[{t:'Thank you!',f:'Merci !',ok:1},{t:'OK, thank you very much!',f:'D’accord, merci beaucoup !',ok:1},{t:'I am seven.',f:'Je suis sept.',ok:0}]},
+   {en:'What day do you leave?',fr:'Quel jour partez-vous ?',g:'Dis-lui que tu pars demain.',
+    c:[{t:'Tomorrow.',f:'Demain.',ok:1},{t:'I leave tomorrow.',f:'Je pars demain.',ok:1},{t:'I am tomorrow.',f:'Je suis demain.',ok:0}]},
+   {en:'OK, tomorrow. Have a nice day!',fr:'D’accord, demain. Bonne journée !',g:'Dis-lui « à demain ».',
+    c:[{t:'See you tomorrow!',f:'À demain !',ok:1},{t:'Thank you. See you tomorrow.',f:'Merci. À demain.',ok:1},{t:'I see tomorrow you.',f:'Je vois demain vous.',ok:0}]},
+   {en:'See you tomorrow!',fr:'À demain !',c:[]}
   ]}
 },
 {
@@ -472,11 +520,19 @@ var LESSONS=[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['C’est ouvert aujourd’hui ?','C’est gratuit aujourd’hui ?','C’est fermé aujourd’hui ?'],a:0,say:'Is it open today?',e:'Open = ouvert.'}
  ],
  chat:{title:'Au musée 🎟️',role:'une employée accueillante à l’entrée d’un musée de Londres',topics:'le nombre de billets, le paiement, les questions du visiteur',bye:'« Enjoy the museum! »',
+  intro:'Tu visites un musée à Londres avec un ami. Vous êtes à l’accueil. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! How many tickets?',fr:'Bonjour ! Combien de billets ?',c:[{t:'Two tickets, please.',ok:1},{t:'One ticket, please.',ok:1,n:['OK. That is five pounds.','D’accord. Ça fait cinq livres.']},{t:'I am two.',ok:0}]},
-   {en:'OK. That is ten pounds.',fr:'D’accord. Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'OK, here you are.',ok:1,n:['Thank you. Any questions?','Merci. Des questions ?']},{t:'I pay ten.',ok:0}]},
-   {en:'Yes, of course. Any questions?',fr:'Oui, bien sûr. Des questions ?',c:[{t:'Where is the toilet?',ok:1},{t:'Can I take a photo?',ok:1,n:['Yes, of course. Enjoy the museum!','Oui, bien sûr. Profitez du musée !']},{t:'Toilet where is?',ok:0}]},
-   {en:'On the left. Enjoy the museum!',fr:'À gauche. Profitez du musée !',c:[]}
+   {en:'Hello! How many tickets?',fr:'Bonjour ! Combien de billets ?',g:'Vous êtes deux : demande deux billets.',
+    c:[{t:'Two tickets, please.',f:'Deux billets, s’il vous plaît.',ok:1},{t:'Two, please.',f:'Deux, s’il vous plaît.',ok:1},{t:'I am two.',f:'Je suis deux.',ok:0}]},
+   {en:'That is ten pounds.',fr:'Ça fait dix livres.',g:'Demande si tu peux payer par carte.',
+    c:[{t:'Can I pay by card?',f:'Puis-je payer par carte ?',ok:1},{t:'By card, please.',f:'Par carte, s’il vous plaît.',ok:1},{t:'Card I pay?',f:'Carte je paie ?',ok:0}]},
+   {en:'Yes, of course. Here are your tickets. Any questions?',fr:'Oui, bien sûr. Voici vos billets. Des questions ?',g:'Demande si tu peux prendre une photo.',
+    c:[{t:'Can I take a photo?',f:'Puis-je prendre une photo ?',ok:1},{t:'Can I take a photo, please?',f:'Puis-je prendre une photo, s’il vous plaît ?',ok:1},{t:'I take photo can?',f:'Je prends photo peux ?',ok:0}]},
+   {en:'Yes, but no flash, please.',fr:'Oui, mais sans flash, s’il vous plaît.',g:'Demande où sont les toilettes.',
+    c:[{t:'OK. Where is the toilet?',f:'D’accord. Où sont les toilettes ?',ok:1},{t:'Where is the toilet, please?',f:'Où sont les toilettes, s’il vous plaît ?',ok:1},{t:'Toilet where is?',f:'Toilettes où est ?',ok:0}]},
+   {en:'On the left. Enjoy the museum!',fr:'À gauche. Profitez du musée !',g:'Remercie-la.',
+    c:[{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'Thank you!',f:'Merci !',ok:1},{t:'I am thank you.',f:'Je suis merci.',ok:0}]},
+   {en:'You are welcome!',fr:'Je vous en prie !',c:[]}
   ]}
 },
 {
@@ -493,11 +549,19 @@ var LESSONS=[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Aimez-vous le thé ?','Voulez-vous du thé ?','Où est le thé ?'],a:0,say:'Do you like tea?',e:'Do you like…? = Aimez-vous… ?'}
  ],
  chat:{title:'Faire connaissance 🙂',role:'un habitant sympathique rencontré dans un pub à Londres',topics:'où il habite, son travail, s’il aime l’Angleterre',bye:'« Nice to meet you! »',
+  intro:'Tu es dans un pub à Londres. Un Anglais sympa vient discuter avec toi. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hi! Where do you live?',fr:'Salut ! Où habitez-vous ?',c:[{t:'I live in France.',ok:1},{t:'I am from France.',ok:1},{t:'I living France.',ok:0}]},
-   {en:'Nice! What do you do?',fr:'Sympa ! Que faites-vous dans la vie ?',c:[{t:'I work in a factory.',ok:1},{t:'I work.',ok:1},{t:'I am work factory.',ok:0}]},
-   {en:'Do you like England?',fr:'Aimez-vous l’Angleterre ?',c:[{t:'Yes, I like England.',ok:1},{t:'Yes, it is my first time here.',ok:1},{t:'Yes, I am like.',ok:0}]},
-   {en:'Great! Nice to meet you!',fr:'Super ! Enchanté !',c:[]}
+   {en:'Hi! Are you on holiday?',fr:'Salut ! Vous êtes en vacances ?',g:'Dis oui, et que tu habites en France.',
+    c:[{t:'Yes, I live in France.',f:'Oui, j’habite en France.',ok:1},{t:'Yes, I am from France.',f:'Oui, je viens de France.',ok:1},{t:'Yes, I living France.',f:'Oui, je habitant France.',ok:0}]},
+   {en:'Nice! What do you do?',fr:'Sympa ! Que faites-vous dans la vie ?',g:'Dis-lui que tu travailles dans une usine.',
+    c:[{t:'I work in a factory.',f:'Je travaille dans une usine.',ok:1},{t:'I work in a factory in France.',f:'Je travaille dans une usine en France.',ok:1},{t:'I am work factory.',f:'Je suis travaille usine.',ok:0}]},
+   {en:'Cool! Do you like England?',fr:'Cool ! Vous aimez l’Angleterre ?',g:'Dis oui, et que c’est ta première fois ici.',
+    c:[{t:'Yes! This is my first time here.',f:'Oui ! C’est ma première fois ici.',ok:1},{t:'Yes, I like England.',f:'Oui, j’aime l’Angleterre.',ok:1},{t:'Yes, I am like.',f:'Oui, je suis aime.',ok:0}]},
+   {en:'Great! Do you like tea?',fr:'Super ! Vous aimez le thé ?',g:'Dis-lui que oui, tu aimes le thé.',
+    c:[{t:'Yes, I like tea.',f:'Oui, j’aime le thé.',ok:1},{t:'Yes! Do you like tea?',f:'Oui ! Et vous, vous aimez le thé ?',ok:1,n:['Yes, I love tea! Nice to meet you!','Oui, j’adore le thé ! Enchanté !']},{t:'Yes, I likes tea.',f:'Oui, j’aimes le thé.',ok:0}]},
+   {en:'Me too! Nice to meet you!',fr:'Moi aussi ! Enchanté !',g:'Dis-lui « enchanté » à ton tour.',
+    c:[{t:'Nice to meet you!',f:'Enchanté !',ok:1},{t:'Nice to meet you too!',f:'Enchanté aussi !',ok:1},{t:'Nice to meet me!',f:'Enchanté de me rencontrer !',ok:0}]},
+   {en:'Have a good trip in England!',fr:'Bon voyage en Angleterre !',c:[]}
   ]}
 }
 ];
