@@ -329,7 +329,7 @@ var LESSONS=[
 {
  id:'l4',emoji:'🆘',title:'Se faire comprendre',sub:'Pardon ? Répéter, parler lentement',
  course:{title:'Quand tu ne comprends pas',lines:['Sorry? → Pardon ?','I do not understand. → Je ne comprends pas.','Can you repeat, please? → Pouvez-vous répéter ?','Slowly = lentement'],
-  phrases:[['Sorry?','Pardon ?'],['I do not understand.','Je ne comprends pas.'],['Can you repeat, please?','Pouvez-vous répéter, s’il vous plaît ?'],['Speak slowly, please.','Parlez lentement, s’il vous plaît.'],['I speak a little English.','Je parle un peu anglais.'],['Can you help me?','Pouvez-vous m’aider ?']]},
+  phrases:[['Sorry?','Pardon ?'],['I do not understand.','Je ne comprends pas.'],['Can you repeat, please?','Pouvez-vous répéter, s’il vous plaît ?'],['Speak slowly, please.','Parlez lentement, s’il vous plaît.'],['I speak a little English.','Je parle un peu anglais.'],['Excuse me, can you help me?','Excusez-moi, pouvez-vous m’aider ?'],['I am looking for the station.','Je cherche la gare.']]},
  ex:[
   {t:'listen',q:'Écoute, puis choisis le sens',o:['Je ne comprends pas.','Je ne sais pas.','Je ne parle pas.'],a:0,say:'I do not understand.',e:'I do not understand = je ne comprends pas.'},
   {t:'mcq',q:'Comment dit-on « Pouvez-vous répéter ? »',o:['Can you repeat, please?','Can you wait, please?','Can you help, please?'],a:0,say:'Can you repeat, please?',e:'Repeat = répéter.'},
@@ -340,12 +340,19 @@ var LESSONS=[
   {t:'mcq',q:'I speak a ___ English.',o:['little','small','short'],a:0,fixed:1,say:'I speak a little English.',e:'« a little » = un peu.'}
  ],
  chat:{title:'Se faire aider 🆘',role:'un passant gentil dans une rue de Londres',topics:'s’il peut aider, où le voyageur veut aller, s’il comprend',bye:'« Have a good day! »',
+  intro:'Tu es perdu dans Londres et tu cherches la gare. Un passant parle très vite : utilise les phrases de la leçon pour te faire comprendre. À chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'Yes, can you help me?',ok:1},{t:'Yes, please.',ok:1},{t:'I help you.',ok:0}]},
-   {en:'Where do you want to go?',fr:'Où voulez-vous aller ?',c:[{t:'Sorry? Can you repeat, please?',ok:1},{t:'I do not understand.',ok:1},{t:'Yes, I am go.',ok:0}]},
-   {en:'Where… do you… want to go?',fr:'Où… voulez-vous… aller ?',c:[{t:'The station, please.',ok:1},{t:'To the station, please.',ok:1},{t:'I am station.',ok:0}]},
-   {en:'The station? Go straight on, then turn left. Do you understand?',fr:'La gare ? Allez tout droit, puis tournez à gauche. Vous comprenez ?',c:[{t:'Yes, thank you.',ok:1},{t:'Speak slowly, please.',ok:1,n:['Straight on… then left. Have a good day!','Tout droit… puis à gauche. Bonne journée !']},{t:'I am understand.',ok:0}]},
-   {en:'Great! Have a good day!',fr:'Super ! Bonne journée !',c:[]}
+   {en:'Hello! Are you OK?',fr:'Bonjour ! Ça va ?',g:'Tu es perdu : demande-lui de l’aide.',
+    c:[{t:'Excuse me, can you help me?',f:'Excusez-moi, pouvez-vous m’aider ?',ok:1},{t:'Can you help me, please?',f:'Pouvez-vous m’aider, s’il vous plaît ?',ok:1},{t:'I help you.',f:'Je vous aide.',ok:0}]},
+   {en:'Sure! Where do you want to go?',fr:'Bien sûr ! Où voulez-vous aller ?',g:'Dis-lui que tu cherches la gare.',
+    c:[{t:'I am looking for the station.',f:'Je cherche la gare.',ok:1},{t:'The station, please.',f:'La gare, s’il vous plaît.',ok:1},{t:'I am station.',f:'Je suis gare.',ok:0}]},
+   {en:'OK, go straight on, take the second road on the left, and the station is next to the big bank.',fr:'D’accord, allez tout droit, prenez la deuxième rue à gauche, et la gare est à côté de la grande banque.',rate:1.15,g:'Il parle trop vite, tu n’as pas compris : dis-le-lui.',
+    c:[{t:'Sorry, I do not understand.',f:'Pardon, je ne comprends pas.',ok:1},{t:'Sorry? Can you repeat, please?',f:'Pardon ? Pouvez-vous répéter, s’il vous plaît ?',ok:1},{t:'I am not understand.',f:'Je suis pas comprendre.',ok:0}]},
+   {en:'Oh, sorry! Straight on, second road on the left, next to the bank.',fr:'Oh, pardon ! Tout droit, deuxième rue à gauche, à côté de la banque.',rate:1.05,g:'C’est encore trop rapide : demande-lui de parler lentement.',
+    c:[{t:'Speak slowly, please.',f:'Parlez lentement, s’il vous plaît.',ok:1},{t:'I speak a little English. Slowly, please.',f:'Je parle un peu anglais. Lentement, s’il vous plaît.',ok:1},{t:'You slowly speak.',f:'Vous lentement parlez.',ok:0}]},
+   {en:'OK. Straight on. Then… left. The station is there.',fr:'D’accord. Tout droit. Puis… à gauche. La gare est là.',rate:0.6,g:'Cette fois, tu as compris : remercie-le.',
+    c:[{t:'Yes, I understand. Thank you!',f:'Oui, je comprends. Merci !',ok:1},{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'I am understand, thank.',f:'Je suis comprendre, merci.',ok:0}]},
+   {en:'You are welcome. Have a good day!',fr:'De rien. Bonne journée !',c:[]}
   ]}
 },
 {
@@ -656,6 +663,7 @@ function startChat(){
   }});
   lo.textContent=listenOnly?'🎧 Mode écoute : oui':'🎧 Mode écoute : non';
   app.appendChild(h('div',{style:'margin-top:8px'},lo));
+  if(C.intro&&!live)app.appendChild(h('div',{class:'card',style:'margin-top:10px'},h('b',{text:'📍 La situation'}),h('div',{text:C.intro})));
   chat=h('div',{id:'chat'});
   app.appendChild(chat);
   var bar=h('div',{id:'bar'});
@@ -668,10 +676,10 @@ function startChat(){
   if(live){inner.appendChild(micBtn);inner.appendChild(input);inner.appendChild(sendBtn);bar.appendChild(inner);document.body.appendChild(bar)}
   var first=C.script[0];
   history.push({r:'Agent',m:first.en});
-  agent(first.en,first.fr);
+  agent(first.en,first.fr,first.rate);
   if(!live)showChoices();
 }
-function agent(en,fr){
+function agent(en,fr,rate){
   var hide=listenOnly&&hasVoice();
   var txt=h('div',{text:en});
   var ph=h('div',{class:'mute',text:'🎧 Écoute la phrase…'});
@@ -694,14 +702,15 @@ function agent(en,fr){
   b.appendChild(row);
   chat.appendChild(b);
   scrollDown();
-  speak(en).then(function(){if(live&&!ended&&!busy)startListening()});
+  speak(en,rate).then(function(){if(live&&!ended&&!busy)startListening()});
 }
 function norm(x){return x.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
-function startRepeat(target,line){
+function startRepeat(target,line,fr){
   repeatTarget=target;repeatTries=0;pendingLine=line;
   var b=h('div',{class:'b o'},
     h('div',{class:'mute',text:'🔁 À toi : écoute, puis répète la bonne phrase'}),
     h('div',{class:'en',text:target}),
+    fr?h('div',{class:'mute',style:'margin-top:4px',text:'= '+fr}):null,
     h('div',{class:'row'},
       h('button',{class:'sec',text:'🔊 Écouter',onclick:function(){speak(target)}}),
       h('button',{class:'sec',text:'🐢 Lent',onclick:function(){speak(target,0.6)}})
@@ -751,7 +760,11 @@ function help(bubble,btn){
     btn.dataset.h='';
   });
 }
-function user(text){chat.appendChild(h('div',{class:'b u',text:text}));scrollDown()}
+function user(text,fr){
+  var b=h('div',{class:'b u',text:text});
+  if(fr)b.appendChild(h('div',{style:'font-size:14px;opacity:.85;margin-top:4px',text:fr}));
+  chat.appendChild(b);scrollDown();
+}
 function corr(text,good){chat.appendChild(h('div',{class:'corr'+(good?' good':''),text:text}));scrollDown()}
 function scrollDown(){setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},50)}
 
@@ -834,6 +847,7 @@ function send(){
 'EN: <ta phrase en anglais>\nFR: <traduction française>\n'+
 'CORR: <une explication d’une phrase en français de ce qui ne va pas dans la réponse du voyageur (faute, hors sujet, français). Écris exactement : ok seulement si la réponse est parfaite ET répond à la question>\n'+
 'FIX: <si CORR n’est pas ok : UNIQUEMENT la phrase anglaise correcte que le voyageur aurait dû dire (courte, niveau A1). Sinon écris : none>\n'+
+'FIXFR: <traduction française de FIX, ou none>\n'+
 (last?'C’est le dernier échange : réagis très brièvement à sa dernière réponse, puis dis au revoir avec '+C.bye+'. Aucune question et aucun nouveau sujet (pas d’indications de chemin, etc.). Ajoute ensuite une dernière ligne : END\n':'')+
 '\nConversation jusqu’ici :\n'+transcript+'\n\nÉcris maintenant la réponse de l’agent.';
   sample(prompt,{modelTier:'quick',cache:false}).then(function(r){
@@ -843,6 +857,8 @@ function send(){
     var c=(t.match(/^\s*CORR:\s*(.+)$/mi)||[])[1];
     var fx=((t.match(/^\s*FIX:\s*(.+)$/mi)||[])[1]||'').trim();
     if(/^(none|aucun|-|ok)\.?$/i.test(fx))fx='';
+    var fxfr=((t.match(/^\s*FIXFR:\s*(.+)$/mi)||[])[1]||'').trim();
+    if(/^(none|aucun|-)\.?$/i.test(fxfr))fxfr='';
     var end=/^\s*END\s*$/mi.test(t)||last;
     if(!en)throw new Error('format');
     chat.removeChild(wait);
@@ -852,7 +868,7 @@ function send(){
     history.push({r:'Agent',m:en.trim()});
     busy=false;sendBtn.disabled=false;
     var line={en:en.trim(),fr:(fr||'').trim(),end:end};
-    if(bad&&fx)startRepeat(fx,line);
+    if(bad&&fx)startRepeat(fx,line,fxfr);
     else{agent(line.en,line.fr);if(end)finishChat()}
   }).catch(function(){
     if(wait.parentNode)chat.removeChild(wait);
@@ -867,7 +883,8 @@ function showChoices(){
   var s=LESSONS[cur].chat.script[scriptI];
   if(!s||!s.c.length){finishChat();return}
   var box=h('div',{class:'card'});
-  var firstOk=s.c.filter(function(x){return x.ok})[0].t;
+  var okCh=s.c.filter(function(x){return x.ok})[0],firstOk=okCh.t;
+  if(s.g)box.appendChild(h('div',{style:'font-weight:700;margin-bottom:6px',text:'🎯 '+s.g}));
   if(SR){
     box.appendChild(h('div',{class:'mute',text:'Dis ta réponse en anglais, ou touche-la :'}));
     var m=micButton('🎤 Dire ma réponse',function(text,heard){
@@ -885,7 +902,7 @@ function showChoices(){
     if(!box.parentNode)return;
     stopListen();
     chat.removeChild(box);
-    user(said||ch.t);
+    user(said||ch.t,ch.f);
     if(!said)speak(ch.t);
     var next=function(){
       scriptI++;
@@ -893,20 +910,20 @@ function showChoices(){
       /* une réponse peut avoir sa propre réplique (champ n), sinon la ligne suivante du script */
       var say=(ch.ok&&ch.n)?{en:ch.n[0],fr:ch.n[1]}:n;
       later(function(){
-        agent(say.en,say.fr);
+        agent(say.en,say.fr,say.rate);
         if(n.c.length)showChoices();else finishChat();
       },900);
     };
     if(ch.ok){corr('👍 Correct !',true);sndOk();next()}
     else{
-      corr('💡 Pas tout à fait : on dit « '+firstOk+' ».',false);sndKo();
-      if(SR)later(function(){guidedRepeat(firstOk,next)},700);else next();
+      corr('💡 Pas tout à fait : on dit « '+firstOk+' »'+(okCh.f?' ('+okCh.f+')':'')+'.',false);sndKo();
+      if(SR)later(function(){guidedRepeat(firstOk,next,okCh.f)},700);else next();
     }
   }
   chat.appendChild(box);scrollDown();
 }
 /* après une erreur : écouter puis répéter la bonne phrase au micro */
-function guidedRepeat(target,next){
+function guidedRepeat(target,next,fr){
   var tries=0,finished=false;
   var skip=h('button',{class:'sec',text:'Passer'});
   var m=micButton('🎤 Répéter',function(text,heard){
@@ -920,6 +937,7 @@ function guidedRepeat(target,next){
   var b=h('div',{class:'b o'},
     h('div',{class:'mute',text:'🔁 À toi : écoute, puis répète la bonne phrase'}),
     h('div',{class:'en',text:target}),
+    fr?h('div',{class:'mute',style:'margin-top:4px',text:'= '+fr}):null,
     h('div',{class:'row'},
       h('button',{class:'sec',text:'🔊 Écouter',onclick:function(){speak(target)}}),
       h('button',{class:'sec',text:'🐢 Lent',onclick:function(){speak(target,0.6)}}),
