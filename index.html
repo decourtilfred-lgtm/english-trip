@@ -320,7 +320,7 @@ var LESSONS=[
  chat:{title:'À l’hôtel 🏨',role:'un réceptionniste d’hôtel poli à Londres',topics:'le nom, la réservation, le nombre de nuits',bye:'« Enjoy your stay! »',
   script:[
    {en:'Good evening. Your name, please?',fr:'Bonsoir. Votre nom, s’il vous plaît ?',c:[{t:'My name is Paul.',ok:1},{t:'I am Paul.',ok:1},{t:'I am name Paul.',ok:0}]},
-   {en:'Thank you. How many nights?',fr:'Merci. Combien de nuits ?',c:[{t:'Two nights, please.',ok:1},{t:'I have two nights.',ok:1},{t:'I am two night.',ok:0}]},
+   {en:'Thank you. How many nights?',fr:'Merci. Combien de nuits ?',c:[{t:'Two nights, please.',ok:1},{t:'Three nights, please.',ok:1},{t:'I am two night.',ok:0}]},
    {en:'Here is your key. Anything else?',fr:'Voici votre clé. Autre chose ?',c:[{t:'Where is the station?',ok:1},{t:'Where are station?',ok:0},{t:'I am station.',ok:0}]},
    {en:'It is near. Turn left, then straight on.',fr:'C’est près. Tournez à gauche, puis tout droit.',c:[]}
   ]}
@@ -343,7 +343,8 @@ var LESSONS=[
   script:[
    {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'Yes, can you help me?',ok:1},{t:'Yes, please.',ok:1},{t:'I help you.',ok:0}]},
    {en:'Where do you want to go?',fr:'Où voulez-vous aller ?',c:[{t:'Sorry? Can you repeat, please?',ok:1},{t:'I do not understand.',ok:1},{t:'Yes, I am go.',ok:0}]},
-   {en:'The station. Do you understand?',fr:'La gare. Vous comprenez ?',c:[{t:'Yes, thank you.',ok:1},{t:'I speak a little English.',ok:1},{t:'I am understand.',ok:0}]},
+   {en:'Where… do you… want to go?',fr:'Où… voulez-vous… aller ?',c:[{t:'The station, please.',ok:1},{t:'To the station, please.',ok:1},{t:'I am station.',ok:0}]},
+   {en:'The station? Go straight on, then turn left. Do you understand?',fr:'La gare ? Allez tout droit, puis tournez à gauche. Vous comprenez ?',c:[{t:'Yes, thank you.',ok:1},{t:'Speak slowly, please.',ok:1,n:['Straight on… then left. Have a good day!','Tout droit… puis à gauche. Bonne journée !']},{t:'I am understand.',ok:0}]},
    {en:'Great! Have a good day!',fr:'Super ! Bonne journée !',c:[]}
   ]}
 },
@@ -363,8 +364,8 @@ var LESSONS=[
  chat:{title:'Au marché 💷',role:'un vendeur sympathique sur un marché à Londres',topics:'le prix, la quantité, le paiement',bye:'« Thank you, goodbye! »',
   script:[
    {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'How much is this?',ok:1},{t:'Hello! How much is this?',ok:1},{t:'I am much.',ok:0}]},
-   {en:'It is five pounds.',fr:'Ça coûte cinq livres.',c:[{t:'Two, please.',ok:1},{t:'One, please.',ok:1},{t:'I am five.',ok:0}]},
-   {en:'Two? That is ten pounds.',fr:'Deux ? Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Ten pounds, OK.',ok:1},{t:'Card can I pay?',ok:0}]},
+   {en:'It is five pounds. How many?',fr:'Ça coûte cinq livres. Combien en voulez-vous ?',c:[{t:'Two, please.',ok:1},{t:'One, please.',ok:1,n:['One? That is five pounds.','Un ? Ça fait cinq livres.']},{t:'I am five.',ok:0}]},
+   {en:'Two? That is ten pounds.',fr:'Deux ? Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'OK, here you are.',ok:1,n:['Thank you! Goodbye!','Merci ! Au revoir !']},{t:'Card can I pay?',ok:0}]},
    {en:'Yes, of course. Thank you!',fr:'Oui, bien sûr. Merci !',c:[]}
   ]}
 },
@@ -383,10 +384,10 @@ var LESSONS=[
  ],
  chat:{title:'Dans un magasin 🛍️',role:'un vendeur poli dans un magasin de souvenirs à Londres',topics:'ce que le client cherche, s’il veut l’acheter, le paiement',bye:'« Have a nice day! »',
   script:[
-   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'I am just looking.',ok:1},{t:'Yes, do you have a bag?',ok:1},{t:'I am a bag.',ok:0}]},
-   {en:'This bag is ten pounds.',fr:'Ce sac coûte dix livres.',c:[{t:'I would like this one.',ok:1},{t:'It is too expensive.',ok:1},{t:'I am ten.',ok:0}]},
-   {en:'Great! How would you like to pay?',fr:'Super ! Comment voulez-vous payer ?',c:[{t:'Can I pay by card?',ok:1},{t:'By card, please.',ok:1},{t:'I am card.',ok:0}]},
-   {en:'Yes, of course. Thank you!',fr:'Oui, bien sûr. Merci !',c:[]}
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'Yes, do you have a bag?',ok:1},{t:'I am just looking.',ok:1,n:['OK! Look, this bag is ten pounds.','D’accord ! Regardez, ce sac coûte dix livres.']},{t:'I am a bag.',ok:0}]},
+   {en:'Yes! This bag is ten pounds.',fr:'Oui ! Ce sac coûte dix livres.',c:[{t:'I would like this one.',ok:1},{t:'It is too expensive.',ok:1,n:['OK. This small bag is five pounds. How would you like to pay?','D’accord. Ce petit sac coûte cinq livres. Comment voulez-vous payer ?']},{t:'I am ten.',ok:0}]},
+   {en:'Great! How would you like to pay?',fr:'Super ! Comment voulez-vous payer ?',c:[{t:'Can I pay by card?',ok:1},{t:'By card, please.',ok:1,n:['Perfect. Thank you, have a nice day!','Parfait. Merci, bonne journée !']},{t:'I am card.',ok:0}]},
+   {en:'Yes, of course. Thank you, have a nice day!',fr:'Oui, bien sûr. Merci, bonne journée !',c:[]}
   ]}
 },
 {
@@ -406,7 +407,7 @@ var LESSONS=[
   script:[
    {en:'Hello! Where to?',fr:'Bonjour ! Pour où ?',c:[{t:'A ticket to London, please.',ok:1},{t:'London, please.',ok:1},{t:'I am London.',ok:0}]},
    {en:'Single or return?',fr:'Aller simple ou aller-retour ?',c:[{t:'Single, please.',ok:1},{t:'Return, please.',ok:1},{t:'I am single train.',ok:0}]},
-   {en:'That is twenty pounds.',fr:'Ça fait vingt livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Which platform?',ok:1},{t:'Platform am I?',ok:0}]},
+   {en:'That is twenty pounds.',fr:'Ça fait vingt livres.',c:[{t:'Can I pay by card?',ok:1,n:['Yes, of course. Platform five. Have a good trip!','Oui, bien sûr. Quai cinq. Bon voyage !']},{t:'Which platform?',ok:1},{t:'Platform am I?',ok:0}]},
    {en:'Platform five. Have a good trip!',fr:'Quai cinq. Bon voyage !',c:[]}
   ]}
 },
@@ -425,9 +426,9 @@ var LESSONS=[
  ],
  chat:{title:'À la réception 🕒',role:'une réceptionniste d’hôtel polie à Londres',topics:'l’heure du petit déjeuner, le jour du départ',bye:'« Have a nice day! »',
   script:[
-   {en:'Good morning! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'What time is breakfast?',ok:1},{t:'Good morning. What time is it?',ok:1},{t:'I am breakfast.',ok:0}]},
+   {en:'Good morning! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'What time is breakfast?',ok:1},{t:'Good morning. What time is it?',ok:1,n:['It is seven o’clock. Breakfast is at eight.','Il est sept heures. Le petit déjeuner est à huit heures.']},{t:'I am breakfast.',ok:0}]},
    {en:'Breakfast is at eight o’clock.',fr:'Le petit déjeuner est à huit heures.',c:[{t:'Thank you. See you tomorrow.',ok:1},{t:'Thank you!',ok:1},{t:'Eight I am.',ok:0}]},
-   {en:'What day do you leave?',fr:'Quel jour partez-vous ?',c:[{t:'Tomorrow.',ok:1},{t:'Today is Monday.',ok:1},{t:'I am tomorrow.',ok:0}]},
+   {en:'What day do you leave?',fr:'Quel jour partez-vous ?',c:[{t:'Tomorrow.',ok:1},{t:'On Monday.',ok:1},{t:'I am tomorrow.',ok:0}]},
    {en:'OK! Have a nice day.',fr:'D’accord ! Bonne journée.',c:[]}
   ]}
 },
@@ -446,10 +447,10 @@ var LESSONS=[
  ],
  chat:{title:'Au musée 🎟️',role:'une employée accueillante à l’entrée d’un musée de Londres',topics:'le nombre de billets, le paiement, les questions du visiteur',bye:'« Enjoy the museum! »',
   script:[
-   {en:'Hello! How many tickets?',fr:'Bonjour ! Combien de billets ?',c:[{t:'Two tickets, please.',ok:1},{t:'One ticket, please.',ok:1},{t:'I am two.',ok:0}]},
-   {en:'OK. That is ten pounds.',fr:'D’accord. Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Ten pounds, OK.',ok:1},{t:'I pay ten.',ok:0}]},
-   {en:'Yes, of course. Any questions?',fr:'Oui, bien sûr. Des questions ?',c:[{t:'Where is the toilet?',ok:1},{t:'Can I take a photo?',ok:1},{t:'Toilet where is?',ok:0}]},
-   {en:'Enjoy the museum!',fr:'Profitez du musée !',c:[]}
+   {en:'Hello! How many tickets?',fr:'Bonjour ! Combien de billets ?',c:[{t:'Two tickets, please.',ok:1},{t:'One ticket, please.',ok:1,n:['OK. That is five pounds.','D’accord. Ça fait cinq livres.']},{t:'I am two.',ok:0}]},
+   {en:'OK. That is ten pounds.',fr:'D’accord. Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'OK, here you are.',ok:1,n:['Thank you. Any questions?','Merci. Des questions ?']},{t:'I pay ten.',ok:0}]},
+   {en:'Yes, of course. Any questions?',fr:'Oui, bien sûr. Des questions ?',c:[{t:'Where is the toilet?',ok:1},{t:'Can I take a photo?',ok:1,n:['Yes, of course. Enjoy the museum!','Oui, bien sûr. Profitez du musée !']},{t:'Toilet where is?',ok:0}]},
+   {en:'On the left. Enjoy the museum!',fr:'À gauche. Profitez du musée !',c:[]}
   ]}
 },
 {
@@ -889,8 +890,10 @@ function showChoices(){
     var next=function(){
       scriptI++;
       var n=LESSONS[cur].chat.script[scriptI];
+      /* une réponse peut avoir sa propre réplique (champ n), sinon la ligne suivante du script */
+      var say=(ch.ok&&ch.n)?{en:ch.n[0],fr:ch.n[1]}:n;
       later(function(){
-        agent(n.en,n.fr);
+        agent(say.en,say.fr);
         if(n.c.length)showChoices();else finishChat();
       },900);
     };
