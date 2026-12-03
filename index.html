@@ -222,16 +222,26 @@ function speak(text,rate){
   var id=++speechId;
   var pre=Promise.resolve();
   try{if(dict&&listening){accepting=false;pre=dict.stop().catch(function(){})}}catch(e){}
-  return pre.then(function(){if(id!==speechId)return;return doSpeak(text,0,rate)});
+  return pre.then(function(){if(id!==speechId)return;return doSpeak(text,0,rate,id)});
 }
-function doSpeak(text,n,rate){
+function doSpeak(text,n,rate,id){
   try{
     if(tts){
-      return tts.speak(text,{language:'en',rate:rate||0.85}).catch(function(err){
-        if(err&&err.code==='busy'&&n<3){return new Promise(function(r){setTimeout(r,500)}).then(function(){return doSpeak(text,n+1,rate)})}
+      /* voix Claude : 0,7 à 1,5 */
+      return tts.speak(text,{language:'en',rate:Math.min(1.5,Math.max(0.7,rate||0.85))}).catch(function(err){
+        var code=err&&err.code;
+        if(id!==speechId)return;               /* une autre phrase a pris la place */
+        if(code==='busy'&&n<3){return new Promise(function(r){setTimeout(r,500)}).then(function(){return doSpeak(text,n+1,rate,id)})}
+        if(code==='stopped'||code==='not_granted')return; /* arrêtée ou voix coupée par l'utilisateur */
+        /* la voix Claude ne parle que juste après un clic (no_gesture) ou est indisponible :
+           on prend la voix de l'appareil pour que la phrase soit quand même entendue */
+        return browserSpeak(text,rate);
       });
     }
   }catch(e){}
+  return browserSpeak(text,rate);
+}
+function browserSpeak(text,rate){
   return new Promise(function(res){
     try{
       var u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate||0.85;
