@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Trip</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1f2937;--mute:#6b7280;--acc:#46a302;--acc2:#e6f6d5;--ok:#2f7d0a;--okbg:#d9f5bf;--ko:#c0392b;--kobg:#fde0dc;--line:#e5e7eb;--gold:#f5a400}
+@media(prefers-color-scheme:dark){:root{--bg:#131f24;--card:#1b2b32;--ink:#f1f5f7;--mute:#9db0b8;--acc:#58cc02;--acc2:#22371a;--ok:#9be564;--okbg:#1d3a14;--ko:#ff8a80;--kobg:#3d1f1c;--line:#2d424b}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 40px;min-height:100vh}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:21px;margin:8px 0}
+.mute{color:var(--mute);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+button{font:inherit;cursor:pointer;border:0;border-bottom:4px solid rgba(0,0,0,.22);border-radius:14px;padding:13px 18px;background:var(--acc);color:#fff;font-weight:700;min-height:48px;text-transform:none}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button.sec{background:var(--acc2);color:var(--acc);border-bottom-color:var(--line)}
+button.full{width:100%}
+button:disabled{opacity:.4}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;margin:10px 0;font-weight:600}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.x{background:transparent;color:var(--mute);border:0;font-size:24px;min-height:40px;padding:4px 8px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s;border-radius:8px}
+.en{font-size:22px;font-weight:700}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border:0}
+.ph .t{flex:1}.ph b{display:block;font-size:18px}
+.spk{background:var(--acc2);color:var(--acc);min-height:44px;min-width:44px;padding:8px 12px;border-radius:50%}
+.bigspk{width:96px;height:96px;font-size:40px;border-radius:24px;display:block;margin:16px auto}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}
+.tile{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;padding:10px 16px;min-height:46px}
+.slot{min-height:64px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-top:14px;align-content:flex-start}
+#foot{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
+#foot.ok{background:var(--okbg);color:var(--ok)}
+#foot.ko{background:var(--kobg);color:var(--ko)}
+#foot .in{max-width:560px;margin:0 auto}
+#foot .msg{font-weight:800;font-size:18px;margin-bottom:4px}
+#foot .ex{font-size:15px;margin-bottom:10px;font-weight:500}
+#foot.ko button{background:var(--ko)}
+#foot.ok button{background:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:6px 12px;border-radius:20px;background:var(--card);border:2px solid var(--line)}
+.stats{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.lesson{display:flex;gap:14px;align-items:center}
+.node{width:60px;height:60px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;border-bottom:5px solid rgba(0,0,0,.22)}
+.node.done{background:var(--gold)}
+.node.lock{background:var(--line);filter:grayscale(1)}
+.lesson .t{flex:1}
+.lesson b{font-size:18px}
+#chat{display:flex;flex-direction:column;gap:10px;margin:12px 0 90px}
+.b{max-width:88%;padding:12px 14px;border-radius:18px}
+.b.o{background:var(--card);border:2px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.b.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.b .fr{color:var(--mute);font-size:15px;margin-top:6px;display:none}
+.b.show .fr{display:block}
+.b .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.b .row button{min-height:36px;padding:6px 12px;font-size:14px}
+.corr{align-self:flex-end;max-width:88%;background:var(--kobg);color:var(--ko);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:500}
+.corr.good{background:var(--okbg);color:var(--ok)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#bar .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+#bar input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#mic.on{background:var(--ko);color:#fff}
+#mic.pulse{animation:p 1s infinite;background:var(--acc);color:#fff}
+@keyframes p{50%{transform:scale(1.15)}}
+.big{font-size:56px;text-align:center}
+.center{text-align:center}
+.hint{font-size:15px;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var app=document.getElementById('app');
+var tts=null,dict=null,sample=null;
+
+function h(tag,attrs){
+  var e=document.createElement(tag);
+  attrs=attrs||{};
+  for(var k in attrs){
+    if(k==='class')e.className=attrs[k];
+    else if(k==='onclick')e.onclick=attrs[k];
+    else if(k==='text')e.textContent=attrs[k];
+    else e.setAttribute(k,attrs[k]);
+  }
+  for(var i=2;i<arguments.length;i++){
+    var c=arguments[i];
+    if(c==null)continue;
+    e.appendChild(typeof c==='string'?document.createTextNode(c):c);
+  }
+  return e;
+}
+var speechId=0,pageId=0;
+function stopSpeech(){
+  speechId++;
+  try{if(tts&&tts.stop)tts.stop()}catch(e){}
+  try{speechSynthesis.cancel()}catch(e){}
+}
+function later(fn,ms){var pid=pageId;setTimeout(function(){if(pid===pageId)fn()},ms)}
+function clear(){
+  pageId++;stopSpeech();stopListen();
+  app.innerHTML='';window.scrollTo(0,0);
+  var f=document.getElementById('foot');if(f)f.parentNode.removeChild(f);
+  var b=document.getElementById('bar');if(b)b.parentNode.removeChild(b);
+}
+function shuffle(a,avoidSame){
+  var o=a.slice(),n=0;
+  do{
+    for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+    n++;
+  }while(avoidSame&&n<20&&o.join('|')===a.join('|'));
+  return o;
+}
+
+/* ---------- sons (comme Duolingo) ---------- */
+var ac=null;
+function beep(seq){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    var t=ac.currentTime;
+    seq.forEach(function(n,i){
+      var o=ac.createOscillator(),g=ac.createGain(),s=t+i*0.13;
+      o.type=n.type||'sine';o.frequency.value=n.f;
+      g.gain.setValueAtTime(0.0001,s);
+      g.gain.exponentialRampToValueAtTime(0.18,s+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,s+0.2);
+      o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+0.22);
+    });
+  }catch(e){}
+}
+function sndOk(){beep([{f:660},{f:880}])}
+function sndKo(){beep([{f:220,type:'sawtooth'},{f:160,type:'sawtooth'}])}
+function sndWin(){beep([{f:523},{f:659},{f:784},{f:1047}])}
+
+/* ---------- capacités (voix, micro, Claude) ---------- */
+var statusEl=null,listening=false,accepting=false;
+function showStatus(){
+  if(!statusEl)return;
+  var yn=function(v){return v?'✅':'❌'};
+  statusEl.textContent='Voix '+yn(hasVoice())+'  Micro '+yn(dict||SR)+'  Conversation libre '+yn(sample);
+}
+
+/* voix et micro du navigateur (quand l'appli est ouverte hors de Claude) */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var enVoice=null,rec=null;
+function pickVoice(){
+  try{
+    var v=speechSynthesis.getVoices();
+    enVoice=v.filter(function(x){return /^en[-_]GB/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null;
+    showStatus();
+  }catch(e){}
+}
+if(window.speechSynthesis){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function hasVoice(){return !!tts||!!enVoice}
+/* écoute une phrase au micro ; renvoie {text, error} */
+function listenOnce(onPartial){
+  return new Promise(function(res){
+    if(!SR){res({text:'',error:'absent'});return}
+    stopSpeech();stopListen();
+    var r=new SR(),best='',err=null;
+    r.lang='en-GB';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+    r.onresult=function(e){
+      var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+      best=t;if(onPartial)onPartial(t);
+    };
+    r.onerror=function(e){err=e.error};
+    r.onend=function(){if(rec===r)rec=null;res({text:best.trim(),error:(best.trim()||err==='no-speech')?null:err})};
+    try{rec=r;r.start()}catch(e){rec=null;res({text:'',error:'start'})}
+  });
+}
+function stopListen(){var r=rec;rec=null;try{if(r)r.abort()}catch(e){}}
+function micErr(e){
+  if(e==='not-allowed'||e==='service-not-allowed')return 'Le micro est bloqué : autorise-le dans le navigateur (icône à gauche de l’adresse), puis réessaie.';
+  if(e==='network')return 'La reconnaissance de la voix a besoin d’Internet.';
+  if(e==='audio-capture')return 'Aucun micro trouvé.';
+  return 'Le micro n’a pas marché. Réessaie, ou touche ta réponse.';
+}
+/* ressemblance entre deux phrases (0 à 1), en comptant les mots communs */
+function sim(a,b){
+  var A=norm(a).split(' '),B=norm(b).split(' '),used={},m=0;
+  A.forEach(function(w){for(var k=0;k<B.length;k++){if(!used[k]&&B[k]===w){used[k]=1;m++;break}}});
+  return 2*m/(A.length+B.length);
+}
+/* bouton micro + zone « ce que j'ai entendu » ; onText reçoit la phrase entendue */
+function micButton(label,onText){
+  var heard=h('div',{class:'mute',style:'margin-top:6px'});
+  var mb=h('button',{class:'full',text:label});
+  mb.onclick=function(){
+    if(mb.disabled)return;
+    mb.disabled=true;mb.textContent='🎙️ Je t’écoute…';heard.textContent='';
+    listenOnce(function(t){heard.textContent='« '+t+' »'}).then(function(r){
+      mb.disabled=false;mb.textContent=label;
+      if(r.error){heard.textContent=micErr(r.error);return}
+      if(!r.text){heard.textContent='Je n’ai rien entendu. Réessaie.';return}
+      onText(r.text,heard);
+    });
+  };
+  return {btn:mb,heard:heard};
+}
+window.addEventListener('error',function(e){
+  var d=document.createElement('div');
+  d.style.cssText='background:#fdeceb;color:#b42318;padding:8px;margin:8px 0;border-radius:8px;font-size:13px';
+  d.textContent='Erreur : '+(e&&e.message);
+  app.insertBefore(d,app.firstChild);
+});
+function initCaps(){
+  if(typeof claude==='undefined'||!claude.use){showStatus();return}
+  try{
+    claude.use('tts').then(function(x){tts=x;showStatus()}).catch(function(){});
+    claude.use('dictation').then(function(x){dict=x;showStatus();if(micBtn)micBtn.style.display=(x&&live)?'':'none'}).catch(function(){});
+    claude.use('sample').then(function(x){sample=x;showStatus()}).catch(function(){});
+  }catch(e){}
+}
+function speak(text,rate){
+  var id=++speechId;
+  var pre=Promise.resolve();
+  try{if(dict&&listening){accepting=false;pre=dict.stop().catch(function(){})}}catch(e){}
+  return pre.then(function(){if(id!==speechId)return;return doSpeak(text,0,rate)});
+}
+function doSpeak(text,n,rate){
+  try{
+    if(tts){
+      return tts.speak(text,{language:'en',rate:rate||0.85}).catch(function(err){
+        if(err&&err.code==='busy'&&n<3){return new Promise(function(r){setTimeout(r,500)}).then(function(){return doSpeak(text,n+1,rate)})}
+      });
+    }
+  }catch(e){}
+  return new Promise(function(res){
+    try{
+      var u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate||0.85;
+      if(enVoice){u.voice=enVoice;u.lang=enVoice.lang}
+      u.onend=function(){res()};u.onerror=function(){res()};
+      speechSynthesis.cancel();speechSynthesis.speak(u);
+    }catch(e){res()}
+  });
+}
+
+/* ---------- progression ---------- */
+function load(){try{return JSON.parse(localStorage.getItem('et_prog2')||'{}')}catch(e){return{}}}
+function save(p){try{localStorage.setItem('et_prog2',JSON.stringify(p))}catch(e){}}
+function today(){return new Date().toISOString().slice(0,10)}
+function markDone(id,xp){
+  var p=load(),t=today();
+  if(p.last!==t){
+    var y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    p.streak=(p.last===y)?(p.streak||0)+1:1;
+    p.last=t;p.todayCount=0;
+  }
+  p.todayCount=(p.todayCount||0)+1;
+  p.xp=(p.xp||0)+xp;
+  p.done=p.done||{};p.done[id]=(p.done[id]||0)+1;
+  save(p);
+}
+
+/* ---------- leçons ---------- */
+var LESSONS=[
+{
+ id:'l1',emoji:'🛂',title:'À l’aéroport : se présenter',sub:'Le verbe « to be », ton nom, ton pays',
+ course:{title:'to be = être',lines:['I am → je suis','You are → tu es / vous êtes','He is / She is → il est / elle est','We are → nous sommes','They are → ils sont'],
+  phrases:[['Hello!','Bonjour !'],['My name is Paul.','Je m’appelle Paul.'],['I am from France.','Je viens de France.'],['I am a tourist.','Je suis touriste.'],['Where are you from?','D’où venez-vous ?'],['Nice to meet you.','Enchanté.']]},
+ ex:[
+  {t:'mcq',q:'I ___ Paul.',o:['am','is','are'],a:0,fixed:1,say:'I am Paul.',e:'Avec « I », on utilise toujours « am ».'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['D’où venez-vous ?','Comment vous appelez-vous ?','Où est la gare ?'],a:0,say:'Where are you from?',e:'Where are you from? = D’où venez-vous ?'},
+  {t:'mcq',q:'She ___ from England.',o:['am','is','are'],a:1,fixed:1,say:'She is from England.',e:'« She / He » va avec « is ».'},
+  {t:'mcq',q:'You ___ a tourist.',o:['am','is','are'],a:2,fixed:1,say:'You are a tourist.',e:'« You » va avec « are ».'},
+  {t:'mcq',q:'Comment dit-on « Je m’appelle Paul » ?',o:['My name is Paul.','I am name Paul.','Me name are Paul.'],a:0,say:'My name is Paul.',e:'En anglais : « My name is… ».'},
+  {t:'order',q:'Remets dans l’ordre : « Je viens de France »',w:['I','am','from','France'],a:'I am from France',say:'I am from France.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['What','is','your','name'],a:'What is your name',say:'What is your name?'},
+  {t:'mcq',q:'Where ___ you from?',o:['is','am','are'],a:2,fixed:1,say:'Where are you from?',e:'Avec « you », toujours « are ».'}
+ ],
+ chat:{title:'À la douane 🛂',role:'un agent d’immigration poli à l’aéroport de Londres',topics:'le nom, le pays, la raison du voyage, la durée du séjour',bye:'« Welcome to England! »',
+  script:[
+   {en:'Hello! What is your name?',fr:'Bonjour ! Comment vous appelez-vous ?',c:[{t:'My name is Paul.',ok:1},{t:'I am Paul.',ok:1},{t:'Me Paul.',ok:0}]},
+   {en:'Nice to meet you. Where are you from?',fr:'Enchanté. D’où venez-vous ?',c:[{t:'I am from France.',ok:1},{t:'I am a tourist.',ok:0},{t:'France am I.',ok:0}]},
+   {en:'Why are you here in England?',fr:'Pourquoi êtes-vous en Angleterre ?',c:[{t:'I am a tourist.',ok:1},{t:'I am on holiday.',ok:1},{t:'I am a happy.',ok:0}]},
+   {en:'Welcome to England! Enjoy your trip.',fr:'Bienvenue en Angleterre ! Bon voyage.',c:[]}
+  ]}
+},
+{
+ id:'l2',emoji:'🍽️',title:'Au restaurant : commander',sub:'« I would like… », l’addition, les prix',
+ course:{title:'I would like = je voudrais',lines:['I would like a coffee. → Je voudrais un café.','How much is it? → Combien ça coûte ?','Please = s’il vous plaît','Thank you = merci'],
+  phrases:[['A table for two, please.','Une table pour deux, s’il vous plaît.'],['I would like a coffee, please.','Je voudrais un café, s’il vous plaît.'],['The menu, please.','La carte, s’il vous plaît.'],['Water, please.','De l’eau, s’il vous plaît.'],['How much is it?','Combien ça coûte ?'],['The bill, please.','L’addition, s’il vous plaît.']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Une table pour deux, s’il vous plaît.','Un café pour vous, s’il vous plaît.','L’addition, s’il vous plaît.'],a:0,say:'A table for two, please.',e:'Table for two = une table pour deux.'},
+  {t:'mcq',q:'I ___ like a coffee, please.',o:['would','am','are'],a:0,fixed:1,say:'I would like a coffee, please.',e:'« I would like… » = Je voudrais…'},
+  {t:'mcq',q:'Comment dit-on « L’addition, s’il vous plaît » ?',o:['The bill, please.','The menu, please.','The water, please.'],a:0,say:'The bill, please.',e:'The bill = l’addition.'},
+  {t:'order',q:'Remets dans l’ordre : « Je voudrais de l’eau »',w:['I','would','like','some','water'],a:'I would like some water',say:'I would like some water.'},
+  {t:'mcq',q:'How ___ is the soup?',o:['much','many','long'],a:0,fixed:1,say:'How much is the soup?',e:'« How much…? » = Combien ça coûte ?'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['The','bill','please'],a:'The bill please',say:'The bill, please.'},
+  {t:'mcq',q:'Que veut dire « Thank you » ?',o:['Merci','S’il vous plaît','Bonjour'],a:0,say:'Thank you.',e:'Thank you = merci.'}
+ ],
+ chat:{title:'Au restaurant 🍽️',role:'un serveur sympathique dans un restaurant à Londres',topics:'la table, la boisson, le plat, l’addition',bye:'« Enjoy your meal! »',
+  script:[
+   {en:'Good evening! A table for one?',fr:'Bonsoir ! Une table pour une personne ?',c:[{t:'Yes, please.',ok:1},{t:'A table for two, please.',ok:1},{t:'Yes, I am table.',ok:0}]},
+   {en:'What would you like to drink?',fr:'Que voulez-vous boire ?',c:[{t:'I would like a water, please.',ok:1},{t:'Water, please.',ok:1},{t:'I am water.',ok:0}]},
+   {en:'And to eat?',fr:'Et pour manger ?',c:[{t:'I would like a soup, please.',ok:1},{t:'The soup, please.',ok:1},{t:'Me soup please.',ok:0}]},
+   {en:'Perfect. Enjoy your meal!',fr:'Parfait. Bon appétit !',c:[]}
+  ]}
+},
+{
+ id:'l3',emoji:'🏨',title:'À l’hôtel et en ville',sub:'Réserver, demander son chemin',
+ course:{title:'Se repérer',lines:['I have a reservation. → J’ai une réservation.','Where is the station? → Où est la gare ?','Turn left / Turn right → Tournez à gauche / à droite','Straight on → Tout droit'],
+  phrases:[['I have a reservation.','J’ai une réservation.'],['Where is the station?','Où est la gare ?'],['Where is the toilet?','Où sont les toilettes ?'],['Turn left.','Tournez à gauche.'],['Turn right.','Tournez à droite.'],['Straight on.','Tout droit.']]},
+ ex:[
+  {t:'mcq',q:'I ___ a reservation.',o:['have','has','am'],a:0,fixed:1,say:'I have a reservation.',e:'« I have… » = J’ai…'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Où est la gare ?','Où est l’hôtel ?','D’où venez-vous ?'],a:0,say:'Where is the station?',e:'Station = la gare.'},
+  {t:'mcq',q:'Where ___ the toilet?',o:['is','are','am'],a:0,fixed:1,say:'Where is the toilet?',e:'« Where is… ? » avec un seul objet.'},
+  {t:'mcq',q:'Comment dit-on « Tournez à gauche » ?',o:['Turn left.','Turn right.','Go back.'],a:0,say:'Turn left.',e:'Left = gauche, right = droite.'},
+  {t:'order',q:'Remets dans l’ordre : « L’hôtel est près de la gare »',w:['The','hotel','is','near','the','station'],a:'The hotel is near the station',say:'The hotel is near the station.'},
+  {t:'mcq',q:'We ___ two tourists.',o:['am','is','are'],a:2,fixed:1,say:'We are two tourists.',e:'« We » va avec « are ».'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Tournez à gauche.','Tournez à droite.','Allez tout droit.'],a:0,say:'Turn left.',e:'Turn left = tournez à gauche.'},
+  {t:'mcq',q:'Que veut dire « Straight on » ?',o:['Tout droit','À droite','En arrière'],a:0,say:'Straight on.',e:'Straight on = tout droit.'}
+ ],
+ chat:{title:'À l’hôtel 🏨',role:'un réceptionniste d’hôtel poli à Londres',topics:'le nom, la réservation, le nombre de nuits',bye:'« Enjoy your stay! »',
+  script:[
+   {en:'Good evening. Your name, please?',fr:'Bonsoir. Votre nom, s’il vous plaît ?',c:[{t:'My name is Paul.',ok:1},{t:'I am Paul.',ok:1},{t:'I am name Paul.',ok:0}]},
+   {en:'Thank you. How many nights?',fr:'Merci. Combien de nuits ?',c:[{t:'Two nights, please.',ok:1},{t:'I have two nights.',ok:1},{t:'I am two night.',ok:0}]},
+   {en:'Here is your key. Anything else?',fr:'Voici votre clé. Autre chose ?',c:[{t:'Where is the station?',ok:1},{t:'Where are station?',ok:0},{t:'I am station.',ok:0}]},
+   {en:'It is near. Turn left, then straight on.',fr:'C’est près. Tournez à gauche, puis tout droit.',c:[]}
+  ]}
+}
+,
+{
+ id:'l4',emoji:'🆘',title:'Se faire comprendre',sub:'Pardon ? Répéter, parler lentement',
+ course:{title:'Quand tu ne comprends pas',lines:['Sorry? → Pardon ?','I do not understand. → Je ne comprends pas.','Can you repeat, please? → Pouvez-vous répéter ?','Slowly = lentement'],
+  phrases:[['Sorry?','Pardon ?'],['I do not understand.','Je ne comprends pas.'],['Can you repeat, please?','Pouvez-vous répéter, s’il vous plaît ?'],['Speak slowly, please.','Parlez lentement, s’il vous plaît.'],['I speak a little English.','Je parle un peu anglais.'],['Can you help me?','Pouvez-vous m’aider ?']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Je ne comprends pas.','Je ne sais pas.','Je ne parle pas.'],a:0,say:'I do not understand.',e:'I do not understand = je ne comprends pas.'},
+  {t:'mcq',q:'Comment dit-on « Pouvez-vous répéter ? »',o:['Can you repeat, please?','Can you wait, please?','Can you help, please?'],a:0,say:'Can you repeat, please?',e:'Repeat = répéter.'},
+  {t:'mcq',q:'I ___ understand.',o:['do not','not do','am not'],a:0,fixed:1,say:'I do not understand.',e:'On dit « I do not understand ».'},
+  {t:'order',q:'Remets dans l’ordre : « Parlez lentement, s’il vous plaît »',w:['Speak','slowly','please'],a:'Speak slowly please',say:'Speak slowly, please.'},
+  {t:'mcq',q:'Que veut dire « Can you help me? »',o:['Pouvez-vous m’aider ?','Pouvez-vous venir ?','Pouvez-vous payer ?'],a:0,say:'Can you help me?',e:'Help = aider.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['Can','you','repeat','please'],a:'Can you repeat please',say:'Can you repeat, please?'},
+  {t:'mcq',q:'I speak a ___ English.',o:['little','small','short'],a:0,fixed:1,say:'I speak a little English.',e:'« a little » = un peu.'}
+ ],
+ chat:{title:'Se faire aider 🆘',role:'un passant gentil dans une rue de Londres',topics:'s’il peut aider, où le voyageur veut aller, s’il comprend',bye:'« Have a good day! »',
+  script:[
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'Yes, can you help me?',ok:1},{t:'Yes, please.',ok:1},{t:'I help you.',ok:0}]},
+   {en:'Where do you want to go?',fr:'Où voulez-vous aller ?',c:[{t:'Sorry? Can you repeat, please?',ok:1},{t:'I do not understand.',ok:1},{t:'Yes, I am go.',ok:0}]},
+   {en:'The station. Do you understand?',fr:'La gare. Vous comprenez ?',c:[{t:'Yes, thank you.',ok:1},{t:'I speak a little English.',ok:1},{t:'I am understand.',ok:0}]},
+   {en:'Great! Have a good day!',fr:'Super ! Bonne journée !',c:[]}
+  ]}
+},
+{
+ id:'l5',emoji:'💷',title:'Les nombres et les prix',sub:'Compter jusqu’à 10, payer en livres',
+ course:{title:'Les nombres',lines:['1 one · 2 two · 3 three · 4 four · 5 five','6 six · 7 seven · 8 eight · 9 nine · 10 ten','20 twenty','£ = pound (la livre)'],
+  phrases:[['One, two, three.','Un, deux, trois.'],['Five pounds.','Cinq livres.'],['Ten pounds, please.','Dix livres, s’il vous plaît.'],['How much is this?','Combien ça coûte ?'],['It is twenty pounds.','Ça coûte vingt livres.'],['Can I pay by card?','Puis-je payer par carte ?']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Cinq livres.','Six livres.','Quinze livres.'],a:0,say:'Five pounds.',e:'Five = cinq.'},
+  {t:'mcq',q:'Que veut dire « seven » ?',o:['Sept','Six','Dix'],a:0,say:'Seven.',e:'Seven = sept.'},
+  {t:'mcq',q:'How ___ is this?',o:['much','many','long'],a:0,fixed:1,say:'How much is this?',e:'« How much…? » = Combien ça coûte ?'},
+  {t:'order',q:'Remets dans l’ordre : « Ça coûte dix livres »',w:['It','is','ten','pounds'],a:'It is ten pounds',say:'It is ten pounds.'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Vingt livres.','Dix livres.','Trois livres.'],a:0,say:'Twenty pounds.',e:'Twenty = vingt.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['Can','I','pay','by','card'],a:'Can I pay by card',say:'Can I pay by card?'},
+  {t:'mcq',q:'Comment dit-on « neuf » ?',o:['Nine','Five','Ten'],a:0,say:'Nine.',e:'Nine = neuf.'}
+ ],
+ chat:{title:'Au marché 💷',role:'un vendeur sympathique sur un marché à Londres',topics:'le prix, la quantité, le paiement',bye:'« Thank you, goodbye! »',
+  script:[
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'How much is this?',ok:1},{t:'Hello! How much is this?',ok:1},{t:'I am much.',ok:0}]},
+   {en:'It is five pounds.',fr:'Ça coûte cinq livres.',c:[{t:'Two, please.',ok:1},{t:'One, please.',ok:1},{t:'I am five.',ok:0}]},
+   {en:'Two? That is ten pounds.',fr:'Deux ? Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Ten pounds, OK.',ok:1},{t:'Card can I pay?',ok:0}]},
+   {en:'Yes, of course. Thank you!',fr:'Oui, bien sûr. Merci !',c:[]}
+  ]}
+},
+{
+ id:'l6',emoji:'🛍️',title:'Dans un magasin',sub:'Regarder, demander, acheter',
+ course:{title:'Faire ses achats',lines:['I am just looking. → Je regarde seulement.','Do you have…? → Avez-vous… ?','I would like this one. → Je voudrais celui-ci.','Too expensive = trop cher'],
+  phrases:[['I am just looking.','Je regarde seulement.'],['Do you have a bag?','Avez-vous un sac ?'],['I would like this one.','Je voudrais celui-ci.'],['It is too expensive.','C’est trop cher.'],['Can I try it on?','Puis-je l’essayer ?'],['Thank you, goodbye.','Merci, au revoir.']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Je regarde seulement.','Je cherche un sac.','Je voudrais celui-ci.'],a:0,say:'I am just looking.',e:'I am just looking = je regarde seulement.'},
+  {t:'mcq',q:'Do you ___ a bag?',o:['have','has','am'],a:0,fixed:1,say:'Do you have a bag?',e:'« Do you have… ? » = Avez-vous… ?'},
+  {t:'mcq',q:'Comment dit-on « C’est trop cher » ?',o:['It is too expensive.','It is very good.','It is too small.'],a:0,say:'It is too expensive.',e:'Expensive = cher.'},
+  {t:'order',q:'Remets dans l’ordre : « Je voudrais celui-ci »',w:['I','would','like','this','one'],a:'I would like this one',say:'I would like this one.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['Do','you','have','a','bag'],a:'Do you have a bag',say:'Do you have a bag?'},
+  {t:'mcq',q:'Que veut dire « Can I try it on? »',o:['Puis-je l’essayer ?','Puis-je le payer ?','Puis-je le voir ?'],a:0,say:'Can I try it on?',e:'Try on = essayer (un vêtement).'},
+  {t:'mcq',q:'It ___ too expensive.',o:['is','are','am'],a:0,fixed:1,say:'It is too expensive.',e:'« It » va avec « is ».'}
+ ],
+ chat:{title:'Dans un magasin 🛍️',role:'un vendeur poli dans un magasin de souvenirs à Londres',topics:'ce que le client cherche, s’il veut l’acheter, le paiement',bye:'« Have a nice day! »',
+  script:[
+   {en:'Hello! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'I am just looking.',ok:1},{t:'Yes, do you have a bag?',ok:1},{t:'I am a bag.',ok:0}]},
+   {en:'This bag is ten pounds.',fr:'Ce sac coûte dix livres.',c:[{t:'I would like this one.',ok:1},{t:'It is too expensive.',ok:1},{t:'I am ten.',ok:0}]},
+   {en:'Great! How would you like to pay?',fr:'Super ! Comment voulez-vous payer ?',c:[{t:'Can I pay by card?',ok:1},{t:'By card, please.',ok:1},{t:'I am card.',ok:0}]},
+   {en:'Yes, of course. Thank you!',fr:'Oui, bien sûr. Merci !',c:[]}
+  ]}
+},
+{
+ id:'l7',emoji:'🚆',title:'Gare, bus et taxi',sub:'Billets, quais, horaires',
+ course:{title:'Se déplacer',lines:['A ticket to London, please. → Un billet pour Londres.','single = aller simple · return = aller-retour','Which platform? → Quel quai ?','What time is the train? → À quelle heure est le train ?'],
+  phrases:[['A ticket to London, please.','Un billet pour Londres, s’il vous plaît.'],['Which platform?','Quel quai ?'],['What time is the train?','À quelle heure est le train ?'],['Where is the bus stop?','Où est l’arrêt de bus ?'],['A taxi, please.','Un taxi, s’il vous plaît.'],['Single or return?','Aller simple ou aller-retour ?']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Quel quai ?','Quelle heure ?','Quel train ?'],a:0,say:'Which platform?',e:'Platform = le quai.'},
+  {t:'mcq',q:'A ticket ___ London, please.',o:['to','at','am'],a:0,fixed:1,say:'A ticket to London, please.',e:'« to » = vers, pour.'},
+  {t:'mcq',q:'Comment dit-on « Un taxi, s’il vous plaît » ?',o:['A taxi, please.','A ticket, please.','A table, please.'],a:0,say:'A taxi, please.',e:'Taxi = taxi.'},
+  {t:'order',q:'Remets dans l’ordre : « Où est l’arrêt de bus ? »',w:['Where','is','the','bus','stop'],a:'Where is the bus stop',say:'Where is the bus stop?'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['What','time','is','the','train'],a:'What time is the train',say:'What time is the train?'},
+  {t:'mcq',q:'What ___ is the train?',o:['time','hour','clock'],a:0,fixed:1,say:'What time is the train?',e:'« What time…? » = À quelle heure… ?'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Un billet pour Londres, s’il vous plaît.','Une table pour deux, s’il vous plaît.','Un taxi pour Londres, s’il vous plaît.'],a:0,say:'A ticket to London, please.',e:'Ticket = billet.'}
+ ],
+ chat:{title:'À la gare 🚆',role:'un employé du guichet à la gare de Londres',topics:'la destination, aller simple ou aller-retour, le prix, le quai',bye:'« Have a good trip! »',
+  script:[
+   {en:'Hello! Where to?',fr:'Bonjour ! Pour où ?',c:[{t:'A ticket to London, please.',ok:1},{t:'London, please.',ok:1},{t:'I am London.',ok:0}]},
+   {en:'Single or return?',fr:'Aller simple ou aller-retour ?',c:[{t:'Single, please.',ok:1},{t:'Return, please.',ok:1},{t:'I am single train.',ok:0}]},
+   {en:'That is twenty pounds.',fr:'Ça fait vingt livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Which platform?',ok:1},{t:'Platform am I?',ok:0}]},
+   {en:'Platform five. Have a good trip!',fr:'Quai cinq. Bon voyage !',c:[]}
+  ]}
+},
+{
+ id:'l8',emoji:'🕒',title:'L’heure et les jours',sub:'Quelle heure ? Aujourd’hui, demain',
+ course:{title:'Le temps',lines:['What time is it? → Quelle heure est-il ?','It is three o’clock. → Il est trois heures.','today = aujourd’hui · tomorrow = demain','Monday = lundi · Tuesday = mardi…'],
+  phrases:[['What time is it?','Quelle heure est-il ?'],['It is three o’clock.','Il est trois heures.'],['Today is Monday.','Aujourd’hui, c’est lundi.'],['See you tomorrow.','À demain.'],['What time does it open?','À quelle heure ça ouvre ?'],['It closes at six.','Ça ferme à six heures.'],['What time is breakfast?','À quelle heure est le petit déjeuner ?']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Il est trois heures.','Il est treize heures.','Il est dix heures.'],a:0,say:'It is three o\'clock.',e:'Three o’clock = trois heures.'},
+  {t:'mcq',q:'What ___ is it?',o:['time','day','hour'],a:0,fixed:1,say:'What time is it?',e:'« What time is it? » = Quelle heure est-il ?'},
+  {t:'mcq',q:'Que veut dire « tomorrow » ?',o:['Demain','Aujourd’hui','Hier'],a:0,say:'Tomorrow.',e:'Tomorrow = demain.'},
+  {t:'order',q:'Remets dans l’ordre : « Aujourd’hui, c’est lundi »',w:['Today','is','Monday'],a:'Today is Monday',say:'Today is Monday.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['What','time','does','it','open'],a:'What time does it open',say:'What time does it open?'},
+  {t:'mcq',q:'It ___ at six.',o:['closes','close','closing'],a:0,fixed:1,say:'It closes at six.',e:'Avec « it », le verbe prend un « s » : closes.'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['À demain.','À bientôt.','Au revoir.'],a:0,say:'See you tomorrow.',e:'See you tomorrow = à demain.'}
+ ],
+ chat:{title:'À la réception 🕒',role:'une réceptionniste d’hôtel polie à Londres',topics:'l’heure du petit déjeuner, le jour du départ',bye:'« Have a nice day! »',
+  script:[
+   {en:'Good morning! Can I help you?',fr:'Bonjour ! Puis-je vous aider ?',c:[{t:'What time is breakfast?',ok:1},{t:'Good morning. What time is it?',ok:1},{t:'I am breakfast.',ok:0}]},
+   {en:'Breakfast is at eight o’clock.',fr:'Le petit déjeuner est à huit heures.',c:[{t:'Thank you. See you tomorrow.',ok:1},{t:'Thank you!',ok:1},{t:'Eight I am.',ok:0}]},
+   {en:'What day do you leave?',fr:'Quel jour partez-vous ?',c:[{t:'Tomorrow.',ok:1},{t:'Today is Monday.',ok:1},{t:'I am tomorrow.',ok:0}]},
+   {en:'OK! Have a nice day.',fr:'D’accord ! Bonne journée.',c:[]}
+  ]}
+},
+{
+ id:'l9',emoji:'🎟️',title:'Visiter une ville',sub:'Billets, musée, photos',
+ course:{title:'Faire du tourisme',lines:['Two tickets, please. → Deux billets, s’il vous plaît.','Is it open? → C’est ouvert ?','Where is the museum? → Où est le musée ?','free = gratuit'],
+  phrases:[['Two tickets, please.','Deux billets, s’il vous plaît.'],['Is it open today?','C’est ouvert aujourd’hui ?'],['Where is the museum?','Où est le musée ?'],['Is it free?','C’est gratuit ?'],['Can I take a photo?','Puis-je prendre une photo ?'],['It is beautiful!','C’est magnifique !']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Deux billets, s’il vous plaît.','Deux cafés, s’il vous plaît.','Trois billets, s’il vous plaît.'],a:0,say:'Two tickets, please.',e:'Two tickets = deux billets.'},
+  {t:'mcq',q:'___ it open today?',o:['Is','Are','Am'],a:0,fixed:1,say:'Is it open today?',e:'« It » va avec « is ».'},
+  {t:'mcq',q:'Dans « Is it free? », que veut dire « free » ?',o:['gratuit','libre','cher'],a:0,say:'Is it free?',e:'Free = gratuit.'},
+  {t:'order',q:'Remets dans l’ordre : « Où est le musée ? »',w:['Where','is','the','museum'],a:'Where is the museum',say:'Where is the museum?'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['Can','I','take','a','photo'],a:'Can I take a photo',say:'Can I take a photo?'},
+  {t:'mcq',q:'Comment dit-on « C’est magnifique ! » ?',o:['It is beautiful!','It is expensive!','It is closed!'],a:0,say:'It is beautiful!',e:'Beautiful = magnifique, beau.'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['C’est ouvert aujourd’hui ?','C’est gratuit aujourd’hui ?','C’est fermé aujourd’hui ?'],a:0,say:'Is it open today?',e:'Open = ouvert.'}
+ ],
+ chat:{title:'Au musée 🎟️',role:'une employée accueillante à l’entrée d’un musée de Londres',topics:'le nombre de billets, le paiement, les questions du visiteur',bye:'« Enjoy the museum! »',
+  script:[
+   {en:'Hello! How many tickets?',fr:'Bonjour ! Combien de billets ?',c:[{t:'Two tickets, please.',ok:1},{t:'One ticket, please.',ok:1},{t:'I am two.',ok:0}]},
+   {en:'OK. That is ten pounds.',fr:'D’accord. Ça fait dix livres.',c:[{t:'Can I pay by card?',ok:1},{t:'Ten pounds, OK.',ok:1},{t:'I pay ten.',ok:0}]},
+   {en:'Yes, of course. Any questions?',fr:'Oui, bien sûr. Des questions ?',c:[{t:'Where is the toilet?',ok:1},{t:'Can I take a photo?',ok:1},{t:'Toilet where is?',ok:0}]},
+   {en:'Enjoy the museum!',fr:'Profitez du musée !',c:[]}
+  ]}
+},
+{
+ id:'l10',emoji:'🙂',title:'Faire connaissance',sub:'Où tu habites, ton travail, ce que tu aimes',
+ course:{title:'Parler de soi',lines:['I live in France. → J’habite en France.','I work in a factory. → Je travaille dans une usine.','I like… → J’aime…','Do you like…? → Aimez-vous… ?'],
+  phrases:[['I live in France.','J’habite en France.'],['I work in a factory.','Je travaille dans une usine.'],['I like England.','J’aime l’Angleterre.'],['Do you like tea?','Aimez-vous le thé ?'],['This is my first time here.','C’est ma première fois ici.'],['Nice to meet you!','Enchanté !']]},
+ ex:[
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['J’habite en France.','Je viens de France.','Je travaille en France.'],a:0,say:'I live in France.',e:'Live = habiter.'},
+  {t:'mcq',q:'I ___ in a factory.',o:['work','works','working'],a:0,fixed:1,say:'I work in a factory.',e:'Avec « I », le verbe reste simple : I work.'},
+  {t:'mcq',q:'Do you ___ tea?',o:['like','likes','liking'],a:0,fixed:1,say:'Do you like tea?',e:'Après « Do you », le verbe reste simple : like.'},
+  {t:'order',q:'Remets dans l’ordre : « J’aime l’Angleterre »',w:['I','like','England'],a:'I like England',say:'I like England.'},
+  {t:'order',listen:1,q:'Écoute et remets les mots dans l’ordre',w:['I','live','in','France'],a:'I live in France',say:'I live in France.'},
+  {t:'mcq',q:'Que veut dire « This is my first time here » ?',o:['C’est ma première fois ici.','C’est mon dernier jour ici.','C’est ma maison ici.'],a:0,say:'This is my first time here.',e:'First time = première fois.'},
+  {t:'listen',q:'Écoute, puis choisis le sens',o:['Aimez-vous le thé ?','Voulez-vous du thé ?','Où est le thé ?'],a:0,say:'Do you like tea?',e:'Do you like…? = Aimez-vous… ?'}
+ ],
+ chat:{title:'Faire connaissance 🙂',role:'un habitant sympathique rencontré dans un pub à Londres',topics:'où il habite, son travail, s’il aime l’Angleterre',bye:'« Nice to meet you! »',
+  script:[
+   {en:'Hi! Where do you live?',fr:'Salut ! Où habitez-vous ?',c:[{t:'I live in France.',ok:1},{t:'I am from France.',ok:1},{t:'I living France.',ok:0}]},
+   {en:'Nice! What do you do?',fr:'Sympa ! Que faites-vous dans la vie ?',c:[{t:'I work in a factory.',ok:1},{t:'I work.',ok:1},{t:'I am work factory.',ok:0}]},
+   {en:'Do you like England?',fr:'Aimez-vous l’Angleterre ?',c:[{t:'Yes, I like England.',ok:1},{t:'Yes, it is my first time here.',ok:1},{t:'Yes, I am like.',ok:0}]},
+   {en:'Great! Nice to meet you!',fr:'Super ! Enchanté !',c:[]}
+  ]}
+}
+];
+var cur=0;
+
+/* ---------- accueil ---------- */
+function home(){
+  stopMic();
+  clear();
+  var p=load(),done=p.done||{};
+  app.appendChild(h('h1',{text:'English Trip 🇬🇧'}));
+  app.appendChild(h('div',{class:'mute',text:'Apprends l’anglais pour voyager en Angleterre.'}));
+  var tc=(p.last===today())?(p.todayCount||0):0;
+  app.appendChild(h('div',{class:'stats'},
+    h('div',{class:'pill',text:'🔥 '+(p.streak||0)+(p.streak>1?' jours':' jour')}),
+    h('div',{class:'pill',text:'⭐ '+(p.xp||0)+' XP'}),
+    h('div',{class:'pill',text:'✅ Aujourd’hui : '+tc})
+  ));
+  app.appendChild(h('div',{class:'hint',text:'Fais autant de leçons que tu veux par jour.'}));
+  LESSONS.forEach(function(L,i){
+    var n=done[L.id]||0;
+    var unlocked=(i===0)||(done[LESSONS[i-1].id]>0);
+    var card=h('div',{class:'card lesson'},
+      h('div',{class:'node'+(n?' done':'')+(unlocked?'':' lock'),text:n?'✓':L.emoji}),
+      h('div',{class:'t'},
+        h('b',{text:(i+1)+'. '+L.title}),
+        h('div',{class:'mute',text:unlocked?L.sub:'Termine d’abord la leçon '+i})
+      )
+    );
+    if(unlocked)card.appendChild(h('button',{text:n?'Refaire':'Start',onclick:function(){startLesson(i)}}));
+    if(unlocked)card.lastChild.textContent=n?'Refaire':'Commencer';
+    app.appendChild(card);
+  });
+  statusEl=h('div',{class:'hint',text:'Test voix / micro…'});
+  app.appendChild(statusEl);
+  showStatus();
+}
+function startLesson(i){cur=i;course()}
+
+/* ---------- cours ---------- */
+function course(){
+  var L=LESSONS[cur];
+  clear();
+  app.appendChild(h('div',{class:'top'},h('button',{class:'x',text:'✕',onclick:home})));
+  app.appendChild(h('h2',{text:'Le cours'}));
+  var c1=h('div',{class:'card'},h('div',{class:'en',text:L.course.title}));
+  L.course.lines.forEach(function(l){c1.appendChild(h('div',{text:l}))});
+  app.appendChild(c1);
+  var c=h('div',{class:'card'},h('div',{class:'mute',text:'Touche 🔊 pour écouter chaque phrase'}));
+  L.course.phrases.forEach(function(ph){
+    c.appendChild(h('div',{class:'ph'},
+      h('button',{class:'spk',text:'🔊',onclick:function(){speak(ph[0])}}),
+      h('div',{class:'t'},h('b',{text:ph[0]}),h('span',{class:'mute',text:ph[1]}))
+    ));
+  });
+  app.appendChild(c);
+  app.appendChild(h('button',{class:'full',text:'Passer aux exercices',onclick:startEx}));
+}
+
+/* ---------- exercices ---------- */
+var queue,qI,exScore,doneCount;
+function startEx(){
+  queue=LESSONS[cur].ex.slice();qI=0;exScore=0;doneCount=0;
+  showEx();
+}
+function showEx(){
+  if(qI>=queue.length){exDone();return}
+  clear();
+  var it=queue[qI];
+  var prog=h('i',{style:'width:'+(qI/queue.length*100)+'%'});
+  app.appendChild(h('div',{class:'top'},
+    h('button',{class:'x',text:'✕',onclick:home}),
+    h('div',{class:'bar'},prog)
+  ));
+  app.style.paddingBottom='170px';
+  var card=h('div',{class:'card'});
+  card.appendChild(h('div',{class:'en',text:it.q}));
+  var sel=null,chosen=[],locked=false;
+  var foot=h('div',{id:'foot'});
+  var inner=h('div',{class:'in'});
+  foot.appendChild(inner);
+  var btn=h('button',{class:'full',text:'Vérifier'});
+  btn.disabled=true;
+  inner.appendChild(btn);
+  document.body.appendChild(foot);
+
+  var optBtns=[],slot=null,tiles=null;
+  if(it.t==='mcq'||it.t==='listen'){
+    if(it.t==='listen'){
+      card.appendChild(h('button',{class:'spk bigspk',text:'🔊',onclick:function(){speak(it.say)}}));
+      card.appendChild(h('div',{class:'center'},h('button',{class:'sec',text:'🐢 Plus lent',onclick:function(){speak(it.say,0.6)}})));
+      later(function(){speak(it.say)},350);
+    }
+    var order=it.o.map(function(_,i){return i});
+    if(!it.fixed)order=shuffle(order,false);
+    order.forEach(function(idx){
+      var b=h('button',{class:'opt',text:it.o[idx],onclick:function(){
+        if(locked)return;
+        sel=idx;optBtns.forEach(function(x){x.b.classList.remove('sel')});
+        b.classList.add('sel');btn.disabled=false;
+      }});
+      optBtns.push({b:b,idx:idx});card.appendChild(b);
+    });
+  }else{
+    card.appendChild(h('div',{style:'margin-top:8px'},
+      h('button',{class:'spk',text:'🔊',onclick:function(){speak(it.say)}}),
+      h('button',{class:'spk',text:'🐢',style:'margin-left:8px',onclick:function(){speak(it.say,0.6)}})
+    ));
+    if(it.listen)later(function(){speak(it.say)},350);
+    slot=h('div',{class:'slot'});tiles=h('div',{class:'tiles'});
+    shuffle(it.w,true).forEach(function(w){
+      var t=h('button',{class:'tile',text:w.toLowerCase()});
+      t.onclick=function(){
+        if(locked)return;
+        var s=h('button',{class:'tile',text:w.toLowerCase()});
+        t.style.visibility='hidden';
+        s.onclick=function(){
+          if(locked)return;
+          slot.removeChild(s);t.style.visibility='visible';
+          chosen.splice(chosen.indexOf(w),1);btn.disabled=chosen.length!==it.w.length;
+        };
+        slot.appendChild(s);chosen.push(w);btn.disabled=chosen.length!==it.w.length;
+      };
+      tiles.appendChild(t);
+    });
+    card.appendChild(slot);card.appendChild(tiles);
+  }
+  app.appendChild(card);
+
+  btn.onclick=function(){
+    locked=true;
+    var ok,good;
+    if(it.t==='order'){ok=chosen.join(' ').toLowerCase()===it.a.toLowerCase();good=it.a+'.'}
+    else{
+      ok=sel===it.a;good=it.o[it.a];
+      optBtns.forEach(function(x){
+        x.b.classList.remove('sel');
+        if(x.idx===it.a)x.b.classList.add('ok');
+        else if(x.idx===sel)x.b.classList.add('ko');
+      });
+    }
+    if(ok){sndOk();if(!it.retry)exScore++}
+    else{sndKo();if(!it.retry){var cp={};for(var k in it)cp[k]=it[k];cp.retry=1;queue.push(cp)}}
+    foot.className=ok?'ok':'ko';
+    inner.innerHTML='';
+    var praise=['Bravo !','Excellent !','Parfait !','Bien joué !'];
+    inner.appendChild(h('div',{class:'msg',text:ok?praise[Math.floor(Math.random()*praise.length)]:'Pas tout à fait'}));
+    inner.appendChild(h('div',{class:'ex',text:(ok?'':'Bonne réponse : '+good+'  ')+(it.e||'')}));
+    var nb=h('button',{class:'full',text:'Continuer',onclick:function(){qI++;showEx()}});
+    inner.appendChild(nb);
+    prog.style.width=((qI+1)/queue.length*100)+'%';
+    if(it.say)later(function(){speak(it.say)},450);
+  };
+}
+function exDone(){
+  clear();app.style.paddingBottom='40px';
+  var total=LESSONS[cur].ex.length;
+  sndWin();
+  app.appendChild(h('div',{class:'card center'},
+    h('div',{class:'big',text:exScore>=total-1?'🎉':'👍'}),
+    h('h2',{text:exScore+' / '+total+' du premier coup'}),
+    h('div',{class:'mute',text:'Maintenant, la vraie conversation.'}),
+    h('div',{style:'height:14px'}),
+    h('button',{class:'full',text:'Parler à l’agent',onclick:startChat})
+  ));
+}
+
+/* ---------- conversation ---------- */
+var chat,input,micBtn,sendBtn,turns,history,busy,ended,scriptI,live;
+var captured='',sendTimer=null,dictReady=false;
+var repeatTarget=null,repeatTries=0,pendingLine=null,listenOnly=true;
+function startChat(){
+  var L=LESSONS[cur],C=L.chat;
+  clear();app.style.paddingBottom='16px';
+  turns=0;history=[];busy=false;ended=false;scriptI=0;repeatTarget=null;pendingLine=null;
+  live=!!sample;
+  app.appendChild(h('div',{class:'top'},h('button',{class:'x',text:'✕',onclick:home})));
+  app.appendChild(h('h2',{text:C.title}));
+  app.appendChild(h('div',{class:'mute',text:live?'Réponds en anglais, avec le micro ou au clavier. Même avec des fautes, essaie !':(SR?'Mode guidé : dis ta réponse au micro ou touche-la.':'Mode guidé : choisis la bonne réponse.')}));
+  var lo=h('button',{class:'sec',style:'min-height:40px;padding:6px 12px;font-size:14px',onclick:function(){
+    listenOnly=!listenOnly;lo.textContent=listenOnly?'🎧 Mode écoute : oui':'🎧 Mode écoute : non';
+  }});
+  lo.textContent=listenOnly?'🎧 Mode écoute : oui':'🎧 Mode écoute : non';
+  app.appendChild(h('div',{style:'margin-top:8px'},lo));
+  chat=h('div',{id:'chat'});
+  app.appendChild(chat);
+  var bar=h('div',{id:'bar'});
+  var inner=h('div',{class:'in'});
+  micBtn=h('button',{id:'mic',class:'sec',text:'🎤',style:(dict&&live)?'':'display:none',onclick:toggleMic});
+  input=h('input',{type:'text',placeholder:'Parle ou écris en anglais…',autocomplete:'off',autocapitalize:'sentences'});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+  input.addEventListener('input',cancelSend);
+  sendBtn=h('button',{text:'Envoyer',onclick:send});
+  if(live){inner.appendChild(micBtn);inner.appendChild(input);inner.appendChild(sendBtn);bar.appendChild(inner);document.body.appendChild(bar)}
+  var first=C.script[0];
+  history.push({r:'Agent',m:first.en});
+  agent(first.en,first.fr);
+  if(!live)showChoices();
+}
+function agent(en,fr){
+  var hide=listenOnly&&hasVoice();
+  var txt=h('div',{text:en});
+  var ph=h('div',{class:'mute',text:'🎧 Écoute la phrase…'});
+  if(hide)txt.style.display='none';else ph.style.display='none';
+  var b=h('div',{class:'b o'},ph,txt,h('div',{class:'fr',text:fr||''}));
+  var row=h('div',{class:'row'},
+    h('button',{class:'sec',text:'🔊 Écouter',onclick:function(){speak(en)}}),
+    h('button',{class:'sec',text:'🐢 Lent',onclick:function(){speak(en,0.6)}})
+  );
+  if(hide){
+    row.appendChild(h('button',{class:'sec',text:'👁 Voir le texte',onclick:function(){
+      var show=txt.style.display==='none';
+      txt.style.display=show?'':'none';ph.style.display=show?'none':'';
+    }}));
+  }
+  row.appendChild(h('button',{class:'sec',text:'🇫🇷 Traduire',onclick:function(){b.classList.toggle('show')}}));
+  if(live&&sample&&!ended){
+    row.appendChild(h('button',{class:'sec',text:'💡 Aide',onclick:function(ev){help(b,ev.currentTarget)}}));
+  }
+  b.appendChild(row);
+  chat.appendChild(b);
+  scrollDown();
+  speak(en).then(function(){if(live&&!ended&&!busy)startListening()});
+}
+function norm(x){return x.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function startRepeat(target,line){
+  repeatTarget=target;repeatTries=0;pendingLine=line;
+  var b=h('div',{class:'b o'},
+    h('div',{class:'mute',text:'🔁 À toi : écoute, puis répète la bonne phrase'}),
+    h('div',{class:'en',text:target}),
+    h('div',{class:'row'},
+      h('button',{class:'sec',text:'🔊 Écouter',onclick:function(){speak(target)}}),
+      h('button',{class:'sec',text:'🐢 Lent',onclick:function(){speak(target,0.6)}})
+    )
+  );
+  chat.appendChild(b);scrollDown();
+  speak(target).then(function(){if(repeatTarget&&!ended)startListening()});
+}
+function handleRepeat(text){
+  var ok=norm(text)===norm(repeatTarget);
+  if(ok){corr('👏 Bien dit !',true);sndOk();finishRepeat();return}
+  repeatTries++;
+  sndKo();
+  if(repeatTries>=2){corr('Presque ! On continue, tu la reverras.',false);finishRepeat();return}
+  corr('Presque… réécoute et essaie encore.',false);
+  speak(repeatTarget).then(function(){if(repeatTarget&&!ended)startListening()});
+}
+function finishRepeat(){
+  var l=pendingLine;repeatTarget=null;pendingLine=null;
+  later(function(){
+    agent(l.en,l.fr);
+    if(l.end)finishChat();
+  },600);
+}
+function help(bubble,btn){
+  if(!sample||btn.dataset.h)return;
+  btn.dataset.h='1';
+  var box=h('div',{class:'sug'},h('div',{class:'fr',style:'display:block',text:'Je cherche des idées…'}));
+  bubble.appendChild(box);scrollDown();
+  var transcript=history.map(function(x){return x.r+': '+x.m}).join('\n');
+  var prompt='Le voyageur (Français débutant complet en anglais) ne sait pas quoi répondre à la dernière question de l’agent. Donne 3 réponses possibles très simples en anglais (3 à 7 mots chacune), chacune avec sa traduction française. Format exact, une par ligne : EN | FR. Rien d’autre.\n\nConversation :\n'+transcript;
+  sample(prompt,{modelTier:'quick',cache:false}).then(function(r){
+    box.innerHTML='';
+    var lines=((r&&r.text)||'').split('\n').filter(function(l){return l.indexOf('|')>0}).slice(0,3);
+    if(!lines.length)throw new Error('none');
+    box.appendChild(h('div',{class:'fr',style:'display:block',text:'Touche une idée, répète-la à voix haute, puis envoie :'}));
+    lines.forEach(function(l){
+      var p=l.split('|'),en=p[0].replace(/^[\s\-\*\d\.\)]+/,'').trim(),fr=(p[1]||'').trim();
+      box.appendChild(h('button',{class:'opt',text:en+'  —  '+fr,onclick:function(){
+        cancelSend();input.value=en;speak(en);
+      }}));
+    });
+    scrollDown();
+  }).catch(function(){
+    box.innerHTML='';
+    box.appendChild(h('div',{class:'fr',style:'display:block',text:'Pas d’idée pour le moment, réessaie.'}));
+    btn.dataset.h='';
+  });
+}
+function user(text){chat.appendChild(h('div',{class:'b u',text:text}));scrollDown()}
+function corr(text,good){chat.appendChild(h('div',{class:'corr'+(good?' good':''),text:text}));scrollDown()}
+function scrollDown(){setTimeout(function(){window.scrollTo(0,document.body.scrollHeight)},50)}
+
+function cancelSend(){if(sendTimer){clearTimeout(sendTimer);sendTimer=null}}
+function scheduleSend(ms){
+  cancelSend();
+  sendTimer=setTimeout(function(){sendTimer=null;if(input&&input.value.trim())send()},ms);
+}
+function setupDict(){
+  if(dictReady||!dict)return;
+  dictReady=true;
+  dict.onPartial(function(x){
+    if(!accepting)return;
+    cancelSend();
+    input.value=(captured?captured+' ':'')+x.text;
+  });
+  dict.onFinal(function(x){
+    if(!accepting)return;
+    captured=(captured?captured+' ':'')+x.text;
+    input.value=captured;
+    scheduleSend(1800);
+  });
+  dict.onState(function(s){
+    if(!micBtn)return;
+    if(s.state==='listening'){
+      listening=true;
+      micBtn.classList.add('on');micBtn.classList.remove('pulse');micBtn.textContent='⏹';
+    }else{
+      listening=false;
+      micBtn.classList.remove('on');micBtn.textContent='🎤';
+      if(accepting&&input&&input.value.trim()&&!busy&&!ended&&!sendTimer)scheduleSend(1200);
+    }
+  });
+}
+function startListening(){
+  if(!dict||!live||ended||busy||!micBtn||!document.getElementById('bar'))return;
+  if(micBtn.classList.contains('on'))return;
+  setupDict();
+  accepting=true;
+  captured='';input.value='';
+  var p;
+  try{p=dict.start()}catch(e){micBtn.classList.add('pulse');return}
+  if(p&&p.catch)p.catch(function(){micBtn.classList.add('pulse')});
+}
+function stopMic(){
+  accepting=false;cancelSend();
+  try{if(dict&&listening)dict.stop().catch(function(){})}catch(e){}
+}
+function toggleMic(){
+  if(!dict)return;
+  if(micBtn.classList.contains('on')){dict.stop().catch(function(){});return}
+  startListening();
+}
+
+function send(){
+  if(busy||ended)return;
+  cancelSend();
+  var text=input.value.trim();
+  if(!text)return;
+  accepting=false;stopSpeech();
+  input.value='';captured='';
+  if(dict&&micBtn.classList.contains('on'))dict.stop().catch(function(){});
+  user(text);
+  if(repeatTarget){handleRepeat(text);return}
+  history.push({r:'Voyageur',m:text});
+  turns++;
+  busy=true;sendBtn.disabled=true;
+  var wait=h('div',{class:'b o mute',text:'…'});
+  chat.appendChild(wait);scrollDown();
+  var C=LESSONS[cur].chat;
+  var last=turns>=4;
+  var transcript=history.map(function(x){return x.r+': '+x.m}).join('\n');
+  var prompt=
+'Tu joues '+C.role+'. Le voyageur est un Français débutant complet en anglais.\n'+
+'Règles :\n- Parle en anglais très simple (niveau A1), UNE seule phrase courte (10 mots maximum).\n'+
+'- Une seule question à la fois, sur : '+C.topics+'. Ne repose jamais une question à laquelle le voyageur a déjà répondu.\n'+
+'- Sois un correcteur honnête : ne dis « ok » que si la réponse du voyageur est du bon anglais ET répond vraiment à la question posée.\n'+
+'- Si le voyageur dit qu’il ne sait pas quoi répondre, répond en français, répond à côté, ou écrit autre chose qu’une réponse, ce n’est PAS correct : redemande la même question plus simplement (EN) et mets dans FIX une réponse modèle courte en anglais.\n'+
+'- Réponds avec exactement ces lignes, rien d’autre :\n'+
+'EN: <ta phrase en anglais>\nFR: <traduction française>\n'+
+'CORR: <une explication d’une phrase en français de ce qui ne va pas dans la réponse du voyageur (faute, hors sujet, français). Écris exactement : ok seulement si la réponse est parfaite ET répond à la question>\n'+
+'FIX: <si CORR n’est pas ok : UNIQUEMENT la phrase anglaise correcte que le voyageur aurait dû dire (courte, niveau A1). Sinon écris : none>\n'+
+(last?'C’est le dernier échange : réagis très brièvement à sa dernière réponse, puis dis au revoir avec '+C.bye+'. Aucune question et aucun nouveau sujet (pas d’indications de chemin, etc.). Ajoute ensuite une dernière ligne : END\n':'')+
+'\nConversation jusqu’ici :\n'+transcript+'\n\nÉcris maintenant la réponse de l’agent.';
+  sample(prompt,{modelTier:'quick',cache:false}).then(function(r){
+    var t=(r&&r.text)||'';
+    var en=(t.match(/^\s*EN:\s*(.+)$/mi)||[])[1];
+    var fr=(t.match(/^\s*FR:\s*(.+)$/mi)||[])[1];
+    var c=(t.match(/^\s*CORR:\s*(.+)$/mi)||[])[1];
+    var fx=((t.match(/^\s*FIX:\s*(.+)$/mi)||[])[1]||'').trim();
+    if(/^(none|aucun|-|ok)\.?$/i.test(fx))fx='';
+    var end=/^\s*END\s*$/mi.test(t)||last;
+    if(!en)throw new Error('format');
+    chat.removeChild(wait);
+    var bad=!!(c&&c.trim().toLowerCase()!=='ok');
+    if(bad){corr('💡 '+c.trim(),false);sndKo()}
+    else{corr('👍 Correct !',true);sndOk()}
+    history.push({r:'Agent',m:en.trim()});
+    busy=false;sendBtn.disabled=false;
+    var line={en:en.trim(),fr:(fr||'').trim(),end:end};
+    if(bad&&fx)startRepeat(fx,line);
+    else{agent(line.en,line.fr);if(end)finishChat()}
+  }).catch(function(){
+    if(wait.parentNode)chat.removeChild(wait);
+    busy=false;sendBtn.disabled=false;
+    turns--;history.pop();input.value=text;
+    corr('Petit souci de connexion, renvoie ta phrase.',false);
+  });
+}
+
+/* mode guidé (si Claude n'est pas disponible) */
+function showChoices(){
+  var s=LESSONS[cur].chat.script[scriptI];
+  if(!s||!s.c.length){finishChat();return}
+  var box=h('div',{class:'card'});
+  var firstOk=s.c.filter(function(x){return x.ok})[0].t;
+  if(SR){
+    box.appendChild(h('div',{class:'mute',text:'Dis ta réponse en anglais, ou touche-la :'}));
+    var m=micButton('🎤 Dire ma réponse',function(text,heard){
+      var best=null,sc=0;
+      s.c.forEach(function(ch){var x=sim(text,ch.t);if(x>sc){sc=x;best=ch}});
+      if(best&&sc>=0.7)pick(best,text);
+      else heard.textContent='« '+text+' » : je n’ai pas bien compris. Réessaie, ou touche ta réponse.';
+    });
+    box.appendChild(m.btn);box.appendChild(m.heard);
+  }else box.appendChild(h('div',{class:'mute',text:'Choisis ta réponse :'}));
+  shuffle(s.c,false).forEach(function(ch){
+    box.appendChild(h('button',{class:'opt',text:ch.t,onclick:function(){pick(ch,null)}}));
+  });
+  function pick(ch,said){
+    if(!box.parentNode)return;
+    stopListen();
+    chat.removeChild(box);
+    user(said||ch.t);
+    if(!said)speak(ch.t);
+    var next=function(){
+      scriptI++;
+      var n=LESSONS[cur].chat.script[scriptI];
+      later(function(){
+        agent(n.en,n.fr);
+        if(n.c.length)showChoices();else finishChat();
+      },900);
+    };
+    if(ch.ok){corr('👍 Correct !',true);sndOk();next()}
+    else{
+      corr('💡 Pas tout à fait : on dit « '+firstOk+' ».',false);sndKo();
+      if(SR)later(function(){guidedRepeat(firstOk,next)},700);else next();
+    }
+  }
+  chat.appendChild(box);scrollDown();
+}
+/* après une erreur : écouter puis répéter la bonne phrase au micro */
+function guidedRepeat(target,next){
+  var tries=0,finished=false;
+  var skip=h('button',{class:'sec',text:'Passer'});
+  var m=micButton('🎤 Répéter',function(text,heard){
+    if(finished)return;
+    if(sim(text,target)>=0.8){corr('👏 Bien dit !',true);sndOk();done();return}
+    tries++;sndKo();
+    if(tries>=2){corr('Presque ! On continue, tu la reverras.',false);done();return}
+    heard.textContent='« '+text+' » : presque… réécoute et réessaie.';
+    speak(target);
+  });
+  var b=h('div',{class:'b o'},
+    h('div',{class:'mute',text:'🔁 À toi : écoute, puis répète la bonne phrase'}),
+    h('div',{class:'en',text:target}),
+    h('div',{class:'row'},
+      h('button',{class:'sec',text:'🔊 Écouter',onclick:function(){speak(target)}}),
+      h('button',{class:'sec',text:'🐢 Lent',onclick:function(){speak(target,0.6)}}),
+      skip
+    ),
+    m.btn,m.heard
+  );
+  function done(){
+    if(finished)return;finished=true;stopListen();
+    m.btn.style.display='none';skip.style.display='none';
+    next();
+  }
+  skip.onclick=done;
+  chat.appendChild(b);scrollDown();
+  speak(target);
+}
+
+function finishChat(){
+  ended=true;cancelSend();accepting=false;
+  if(dict&&micBtn&&micBtn.classList.contains('on'))dict.stop().catch(function(){});
+  var xp=exScore*5+20;
+  markDone(LESSONS[cur].id,xp);
+  var bar=document.getElementById('bar');
+  if(bar)bar.parentNode.removeChild(bar);
+  sndWin();
+  var card=h('div',{class:'card center'},
+    h('div',{class:'big',text:'🎉'}),
+    h('h2',{text:'Leçon terminée !'}),
+    h('div',{class:'pill',text:'⭐ +'+xp+' XP'}),
+    h('div',{class:'mute',style:'margin-top:10px',text:'Bravo ! Tu peux enchaîner une autre leçon ou t’arrêter là.'}),
+    h('div',{style:'height:12px'})
+  );
+  if(cur+1<LESSONS.length){
+    card.appendChild(h('button',{class:'full',text:'Leçon suivante →',onclick:function(){startLesson(cur+1)}}));
+    card.appendChild(h('div',{style:'height:8px'}));
+  }
+  card.appendChild(h('button',{class:'full sec',text:'Retour à l’accueil',onclick:home}));
+  card.appendChild(h('div',{style:'height:8px'}));
+  card.appendChild(h('button',{class:'full sec',text:'Refaire la conversation',onclick:startChat}));
+  chat.appendChild(card);
+  scrollDown();
+}
+
+home();
+initCaps();
+})();
+</script>
+</body>
+</html>
