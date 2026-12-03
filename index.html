@@ -264,7 +264,7 @@ var LESSONS=[
 {
  id:'l1',emoji:'🛂',title:'À l’aéroport : se présenter',sub:'Le verbe « to be », ton nom, ton pays',
  course:{title:'to be = être',lines:['I am → je suis','You are → tu es / vous êtes','He is / She is → il est / elle est','We are → nous sommes','They are → ils sont'],
-  phrases:[['Hello!','Bonjour !'],['My name is Paul.','Je m’appelle Paul.'],['I am from France.','Je viens de France.'],['I am a tourist.','Je suis touriste.'],['Where are you from?','D’où venez-vous ?'],['Nice to meet you.','Enchanté.']]},
+  phrases:[['Hello!','Bonjour !'],['My name is Paul.','Je m’appelle Paul.'],['I am from France.','Je viens de France.'],['I am a tourist.','Je suis touriste.'],['Where are you from?','D’où venez-vous ?'],['Nice to meet you.','Enchanté.'],['I am French.','Je suis français.'],['I am on holiday.','Je suis en vacances.'],['One week.','Une semaine.'],['Thank you! Goodbye!','Merci ! Au revoir !']]},
  ex:[
   {t:'mcq',q:'I ___ Paul.',o:['am','is','are'],a:0,fixed:1,say:'I am Paul.',e:'Avec « I », on utilise toujours « am ».'},
   {t:'listen',q:'Écoute, puis choisis le sens',o:['D’où venez-vous ?','Comment vous appelez-vous ?','Où est la gare ?'],a:0,say:'Where are you from?',e:'Where are you from? = D’où venez-vous ?'},
@@ -276,11 +276,19 @@ var LESSONS=[
   {t:'mcq',q:'Where ___ you from?',o:['is','am','are'],a:2,fixed:1,say:'Where are you from?',e:'Avec « you », toujours « are ».'}
  ],
  chat:{title:'À la douane 🛂',role:'un agent d’immigration poli à l’aéroport de Londres',topics:'le nom, le pays, la raison du voyage, la durée du séjour',bye:'« Welcome to England! »',
+  intro:'Tu arrives à l’aéroport de Londres. À la douane, un agent te pose quelques questions. Réponds simplement : à chaque étape, la consigne 🎯 te dit quoi faire.',
   script:[
-   {en:'Hello! What is your name?',fr:'Bonjour ! Comment vous appelez-vous ?',c:[{t:'My name is Paul.',ok:1},{t:'I am Paul.',ok:1},{t:'Me Paul.',ok:0}]},
-   {en:'Nice to meet you. Where are you from?',fr:'Enchanté. D’où venez-vous ?',c:[{t:'I am from France.',ok:1},{t:'I am a tourist.',ok:0},{t:'France am I.',ok:0}]},
-   {en:'Why are you here in England?',fr:'Pourquoi êtes-vous en Angleterre ?',c:[{t:'I am a tourist.',ok:1},{t:'I am on holiday.',ok:1},{t:'I am a happy.',ok:0}]},
-   {en:'Welcome to England! Enjoy your trip.',fr:'Bienvenue en Angleterre ! Bon voyage.',c:[]}
+   {en:'Hello! What is your name?',fr:'Bonjour ! Comment vous appelez-vous ?',g:'Dis-lui comment tu t’appelles (Paul).',
+    c:[{t:'My name is Paul.',f:'Je m’appelle Paul.',ok:1},{t:'I am Paul.',f:'Je suis Paul.',ok:1},{t:'Me Paul.',f:'Moi Paul.',ok:0}]},
+   {en:'Nice to meet you, Paul. Where are you from?',fr:'Enchanté, Paul. D’où venez-vous ?',g:'Dis-lui que tu viens de France.',
+    c:[{t:'I am from France.',f:'Je viens de France.',ok:1},{t:'I am French.',f:'Je suis français.',ok:1},{t:'I am France.',f:'Je suis France.',ok:0}]},
+   {en:'Why are you in England? For work, or on holiday?',fr:'Pourquoi êtes-vous en Angleterre ? Pour le travail, ou en vacances ?',g:'Dis-lui que tu es en vacances.',
+    c:[{t:'I am on holiday.',f:'Je suis en vacances.',ok:1},{t:'I am a tourist.',f:'Je suis touriste.',ok:1},{t:'I am a holiday.',f:'Je suis une vacance.',ok:0}]},
+   {en:'How long are you here for?',fr:'Vous restez combien de temps ?',g:'Dis-lui que tu restes une semaine.',
+    c:[{t:'One week.',f:'Une semaine.',ok:1},{t:'I am here for one week.',f:'Je suis ici pour une semaine.',ok:1},{t:'I am one week.',f:'Je suis une semaine.',ok:0}]},
+   {en:'OK. Welcome to England! Enjoy your trip.',fr:'D’accord. Bienvenue en Angleterre ! Bon voyage.',g:'Remercie-le et dis au revoir.',
+    c:[{t:'Thank you! Goodbye!',f:'Merci ! Au revoir !',ok:1},{t:'Thank you very much!',f:'Merci beaucoup !',ok:1},{t:'I am thank you.',f:'Je suis merci.',ok:0}]},
+   {en:'You are welcome. Goodbye!',fr:'De rien. Au revoir !',c:[]}
   ]}
 },
 {
